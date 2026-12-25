@@ -1,0 +1,90 @@
+# strawsong
+
+**Pick a tune with any AI, cut drinking straws to the printed lengths, and play it.**
+
+![Eight cartoon animals blow into eight striped drinking straws and play a birthday song, with a number under every word](docs/demo.gif)
+
+A handful of drinking straws, cut to the right lengths, is a real instrument: pan pipes. Your AI picks the tune and writes the words. strawsong works out every length, puts a number on every straw, and prints a song sheet with the numbers under the words. You don't need to read music.
+
+A birthday song about a cake made of glue. A sad ballad about your dog and the TV remote. Grandpa's snoring, for seven straws.
+
+## Make one
+
+1. Open [`strawsong.html`](strawsong.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+2. Say what it should play and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+3. Paste the answer back and press **Play the tune**. You can also play the straws yourself with your fingers, your mouse or the keys 1, 2, 3 and so on.
+4. Say which straws you have, print, cut, and close the bottom ends with clay. Blow across the tops, like on a bottle.
+
+strawsong itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+
+![The page: on the left the three steps, on the right the band playing, with the length under each straw](docs/page.png)
+
+## You need
+
+- Drinking straws, paper or plastic. Most tunes take 4 to 9 of them.
+- Scissors, tape, and modelling clay to close the ends. Without clay, fold the ends over and tape them tight.
+- A printer. Print at 100%, not "fit to page". A line on the page should be 5 cm long. A4 and Letter both work.
+
+Scissors are sharp, and short bits of straw are easy to swallow, so keep both away from small children. If you get dizzy, stop and breathe.
+
+## Will it be in tune?
+
+Close, and then you finish it by ear. No printed length can be perfect, because the note also depends on how you hold your lips. So the guide has two lines: cut at the dashed one, a little too long, then snip slivers off until the note is right. A shorter straw sings higher.
+
+**Tune my straws** on the page can listen for you. Blow a straw and it says "Cut 2 mm off the top" or "Push the clay down 1.5 mm". The microphone is on only while that window is open, and nothing is recorded or sent. If one straw is cut exactly on the line and sounds a bit off, the page can learn how you blow and fit all the other lengths to you.
+
+## Let your AI agent do all of it
+
+You need [Node.js](https://nodejs.org) 20 or newer and a copy of this repository. There is nothing else to install.
+
+**Apps that support MCP** (Claude Desktop, Cursor and many others): add this to the app's MCP settings, with your own path.
+
+```json
+{
+  "mcpServers": {
+    "strawsong": { "command": "node", "args": ["/path/to/strawsong/bin/strawsong.mjs", "mcp"] }
+  }
+}
+```
+
+Then say "make a straw tune about our dog". The AI gets a picture of the band and all the lengths, and the page lands in a `strawsong` folder in your home folder.
+
+**Coding agents** (Claude Code, Codex and others that read skills): point the agent at [`skills/strawsong/SKILL.md`](skills/strawsong/SKILL.md).
+
+**Scripts:**
+
+```bash
+node bin/strawsong.mjs make examples/toast.json --straw wide --picture
+```
+
+It writes the page and a preview picture, and exits with 0 when the tune can be built and 1 when the recipe needs changes, and says which. `--json` prints the same as data.
+
+## What a recipe looks like
+
+The AI only writes notes and words. This is a complete tune:
+
+```json
+{
+  "name": "Bean Song",
+  "line": "Best sung far away from the beans.",
+  "from": "New tune, free for anyone.",
+  "tempo": 120,
+  "tune": [
+    { "words": "Beans on a plate,", "notes": "C4 E4 G4 E4:2" },
+    { "words": "I can't wait.", "notes": "D4 E4 C4:2" }
+  ]
+}
+```
+
+The full format is in the [guide the AI reads](skills/strawsong/SKILL.md), and there are six tunes to start from in [`examples`](examples). They are all free for everyone: old tunes with new words, or new ones. The guide asks your AI to keep it that way.
+
+## Good to know
+
+- **How does it find the lengths?** A straw closed at one end sings a note whose sound wave is four times as long as the air inside. Two things spoil that simple sum: the air just outside the top swings along, and a thin straw slows the sound down a little. strawsong counts both, and the temperature of your room.
+- **How sure is it?** The lengths come from physics and from published measurements of pan pipes, and a second, separate calculation agrees with them. Nobody has built a full set from these sheets yet. Your lips can shift the right length by a millimetre or two, more with wide straws. That is what the dashed line is for. If you build one, tell us how it went.
+- **Which straws work?** The page aims for pieces about 6 to 26 times as long as the straw is wide. Shorter ones are hard to hit, longer ones like to squeak. Wide smoothie straws are lower and softer. Paper or plastic hardly matters, but paper gets soggy.
+- **Can it save straws?** A bit. It shifts the tune up or down until the pieces are easy to play and few drinking straws go to waste. But every different note needs its own piece. If a tune has more than 12, the page writes a fix request for your AI.
+
+## Licence
+
+[MIT](LICENSE). The tunes you make are yours.

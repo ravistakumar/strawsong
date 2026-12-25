@@ -1,0 +1,15 @@
+{
+  "name": "The Hiccup Waltz",
+  "line": "For orchestra and one very fast lemonade.",
+  "from": "New tune, free for anyone.",
+  "tempo": 152,
+  "background": "#e2571e",
+  "band": ["pig", "frog", "rabbit", "octopus", "cat", "dog", "chick"],
+  "straws": ["#ffffff", "#ffe14d", "#7ff0d2", "#7a2cff"],
+  "tune": [
+    { "words": "I drank my so- da, HIC!", "notes": "C4 E4 G4 A4 G4 C5:0.5 R:0.5" },
+    { "words": "a lit- tle too fast. HIC!", "notes": "D4 F4 A4 G4 F4 C5:0.5 R:0.5" },
+    { "words": "And now the whole or- ches- tra", "notes": "E4 G4 C5 A4 F4 A4 G4:3" },
+    { "words": "is wait- ing for me to stop. HIC!", "notes": "F4 E4 D4 G4 E4 D4 C4:2 C5:0.5 R:0.5" }
+  ]
+}

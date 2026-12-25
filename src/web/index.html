@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>strawsong: play a tune on drinking straws</title>
+<meta name="description" content="Pick a tune with any AI, cut drinking straws to the printed lengths, and play it. Free.">
+<meta property="og:title" content="This band plays drinking straws">
+<meta property="og:description" content="Pick a tune with any AI, cut straws to the printed lengths, and play it. Free.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235a2bd0'/%3E%3Cpath d='M5 6h6v21H5z' fill='%23ff3d7f'/%3E%3Cpath d='M13 6h6v16h-6z' fill='%23ffd21f'/%3E%3Cpath d='M21 6h6v11h-6z' fill='%2319c8b9'/%3E%3Cpath d='M3 10h26v5H3z' fill='%23fff6e9'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="stage" role="application" tabindex="0" aria-label="A band blowing drinking straws. Press the number keys to play."></canvas>
+<div id="words"><p id="what"><b>strawsong</b> Real pan pipes from drinking straws</p><h2 id="title"></h2><p id="line"></p></div>
+<div id="controls"><button id="go"></button><button id="sound" aria-label="Turn the sound off"></button></div>
+<nav id="shelf" aria-label="Example tunes"></nav>
+<aside id="panel">
+  <header>
+    <h1>strawsong</h1>
+    <p>Real pan pipes from drinking straws. Pick a tune with any AI, cut to the printed lengths, and play it.</p>
+  </header>
+  <section>
+    <h2>1. What should it play?</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this tune">
+      <label><input type="radio" name="mode" value="new" checked><span>A new tune</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <button id="copy" class="main">Copy it for my AI</button>
+    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </section>
+  <section>
+    <h2>2. Bring back the answer</h2>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <button id="fix">Copy a fix request for my AI</button>
+      <ul></ul>
+    </div>
+  </section>
+  <section>
+    <h2>3. Make it for real</h2>
+    <p class="label" id="which">Which straws do you have?</p>
+    <div class="switch four" role="radiogroup" aria-labelledby="which">
+      <label><input type="radio" name="straw" value="thin"><span>Thin</span></label>
+      <label><input type="radio" name="straw" value="normal"><span>Normal</span></label>
+      <label><input type="radio" name="straw" value="wide"><span>Wide</span></label>
+      <label><input type="radio" name="straw" value="own"><span>Measure</span></label>
+    </div>
+    <label id="flat" class="field" hidden>Press a straw flat. It is this wide: <span><input id="across" type="number" min="5.5" max="20" step="0.5" inputmode="decimal"> mm</span></label>
+    <label class="field">How warm is your room? <span><input id="room" type="number" min="5" max="40" step="1" inputmode="numeric"> °C</span></label>
+    <p id="facts" class="hint" aria-live="polite"></p>
+    <button id="print" class="main">Print the cutting guide</button>
+    <button id="tune">Tune my straws</button>
+    <div class="row"><button id="film">Save a video</button><button id="share">Copy the link</button></div>
+    <p class="hint">Scissors are sharp and short bits of straw are easy to swallow. Keep both away from small children. Dizzy? Stop and breathe.</p>
+  </section>
+</aside>
+<dialog id="tuner" aria-labelledby="ask">
+  <button id="shut" aria-label="Close the tuner">✕</button>
+  <h2 id="ask"></h2>
+  <div id="pick" role="group" aria-label="Straw"></div>
+  <div id="gauge" aria-hidden="true"><i></i><b></b><span>too low</span><span>too high</span></div>
+  <p id="say" role="status"></p>
+  <p id="more"></p>
+  <div class="row"><button id="hear">Play me the note</button><button id="next" class="main">Next straw</button></div>
+  <button id="learn" hidden>Fit the other straws to how I blow<small>Only if this one is cut right on the red line</small></button>
+  <p class="hint">Your browser listens only while this window is open. Nothing is recorded or sent.</p>
+</dialog>
+<div id="paper"></div>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

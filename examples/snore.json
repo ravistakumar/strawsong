@@ -1,0 +1,14 @@
+{
+  "name": "Grandpa Is Snoring",
+  "line": "Best played right next to the sofa.",
+  "from": "Old French tune (Frère Jacques). New words.",
+  "tempo": 118,
+  "background": "#0c7c86",
+  "band": ["cow", "dog", "pig", "rabbit", "bear", "cat", "chick"],
+  "tune": [
+    { "words": "Grand- pa's snor- ing, Grand- pa's snor- ing,", "notes": "C4 D4 E4 C4 C4 D4 E4 C4" },
+    { "words": "shakes the bed, shakes the bed,", "notes": "E4 F4 G4:2 E4 F4 G4:2" },
+    { "words": "wakes up all the neigh- bours, wakes up all the neigh- bours,", "notes": "G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4 C4 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4 C4" },
+    { "words": "snore, honk, shoo. Snore, honk, shoo.", "notes": "C4 G3 C4:2 C4 G3 C4:2" }
+  ]
+}

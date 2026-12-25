@@ -1,0 +1,15 @@
+{
+  "name": "The Fridge at Midnight",
+  "line": "Every floorboard in this house works for my mother.",
+  "from": "Tune by Edvard Grieg, 1875. New words.",
+  "tempo": 116,
+  "background": "#14265e",
+  "band": ["bear", "octopus", "cat"],
+  "straws": ["#ffd21f", "#38e0c8", "#ff5fa2"],
+  "tune": [
+    { "words": "Tip- py- toe a- cross the floor, past the cat, past the door.", "notes": "A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 C4:0.5 E4 Eb4:0.5 B3:0.5 Eb4 D4:0.5 Bb3:0.5 D4" },
+    { "words": "Some- one left a pie in here and now the pie is gone.", "notes": "A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 C4:0.5 E4:0.5 A4:0.5 G4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:2" },
+    { "words": "Choc- 'late cake and half a ham, bit of fish, spoon of jam.", "notes": "A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 C4:0.5 E4 Eb4:0.5 B3:0.5 Eb4 D4:0.5 Bb3:0.5 D4" },
+    { "words": "Some- thing moved. Is some- one there? Oh. Hel- lo, Mum. Good night.", "notes": "A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 C4:0.5 E4:0.5 A4:0.5 G4:0.5 E4:0.5 C4:0.5 E4:0.5 A4:2" }
+  ]
+}

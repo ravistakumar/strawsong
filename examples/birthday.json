@@ -1,0 +1,15 @@
+{
+  "name": "Birthday, With Glue",
+  "line": "Nobody asked who baked it.",
+  "from": "Tune from 1893. New words, mostly.",
+  "tempo": 112,
+  "background": "#5a2bd0",
+  "band": ["cow", "bear", "pig", "dog", "toast", "cat", "frog", "chick"],
+  "straws": ["#ffd21f", "#ffffff", "#38e0c8", "#ff8fc4"],
+  "tune": [
+    { "words": "Hap- py birth- day to you,", "notes": "G3:0.75 G3:0.25 A3 G3 C4 B3:2" },
+    { "words": "now the cake's made of glue,", "notes": "G3:0.75 G3:0.25 A3 G3 D4 C4:2" },
+    { "words": "and the can- dles have melt- ed.", "notes": "G3:0.75 G3:0.25 G4 E4 C4 B3 A3:2" },
+    { "words": "Hap- py birth- day to you!", "notes": "F4:0.75 F4:0.25 E4 C4 D4 C4:2" }
+  ]
+}

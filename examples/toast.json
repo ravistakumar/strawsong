@@ -1,0 +1,14 @@
+{
+  "name": "Ode to Toast",
+  "line": "Beethoven wrote the tune. He was clearly hungry.",
+  "from": "Tune by Beethoven, 1824. New words.",
+  "tempo": 132,
+  "background": "#c9185f",
+  "band": ["bear", "cow", "toast", "cat", "frog", "chick"],
+  "tune": [
+    { "words": "Gold- en toast, you pop so proud- ly, but- ter run- ning down my sleeve.", "notes": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:0.5 D4:2" },
+    { "words": "If you land with but- ter down- ward, I will eat you, I be- lieve.", "notes": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:0.5 C4:2" },
+    { "words": "Crunch, crunch, crunch, crunch, crumbs up- on the chair, crumbs in- side my hair, I don't care!", "notes": "D4 D4 E4 C4 D4 E4:0.5 F4:0.5 E4 C4 D4 E4:0.5 F4:0.5 E4 D4 C4 D4 G3:2" },
+    { "words": "Gold- en toast, you are per- fec- tion. On- ly toast will nev- er leave.", "notes": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:0.5 C4:2" }
+  ]
+}

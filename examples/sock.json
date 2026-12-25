@@ -1,0 +1,15 @@
+{
+  "name": "The Sock That Got Away",
+  "line": "A sea shanty about laundry.",
+  "from": "New tune, free for anyone.",
+  "tempo": 112,
+  "background": "#0a5fc4",
+  "band": ["octopus", "bear", "frog", "cow", "rabbit", "chick"],
+  "straws": ["#ff5d5d", "#ffffff", "#ffd21f"],
+  "tune": [
+    { "words": "One sock went in, one sock came out,", "notes": "E4:0.5 A4 G4:0.5 E4 D4:0.5 E4 G4:0.5 A4" },
+    { "words": "the oth- er swims in the sea.", "notes": "E4:0.5 A4 G4:0.5 E4:0.5 D4:0.5 C4:0.5 D4:2.5" },
+    { "words": "It mar- ried a crab, it learned how to dance,", "notes": "E4:0.5 G4:0.5 G4:0.5 G4:0.5 E4 G4:0.5 A4:0.5 A4:0.5 A4:0.5 E4" },
+    { "words": "and nev- er once wrote to me.", "notes": "D4:0.5 E4 G4:0.5 E4:0.5 D4:0.5 C4:0.5 A3:2.5" }
+  ]
+}

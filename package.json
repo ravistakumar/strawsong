@@ -1,0 +1,15 @@
+{
+  "name": "strawsong",
+  "version": "0.1.0",
+  "description": "Pick a tune with any AI, cut drinking straws to the printed lengths, and play it.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Subedi",
+  "bin": { "strawsong": "bin/strawsong.mjs" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "examples", "skills", "strawsong.html"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/physics.test.mjs test/tune.test.mjs test/listen.test.mjs test/tools.test.mjs"
+  }
+}
