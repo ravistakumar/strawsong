@@ -83,7 +83,7 @@ function open(input, { key = null, shared = false } = {}) {
   let recipe;
   try { recipe = parseRecipe(input); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
-    trouble(typeof input === "string" && !input.includes("{") ? "That isn't a tune yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["strawsong couldn't read this. Ask your AI for a simpler tune."], { fixable: !shared }); return false;
+    trouble(typeof input === "string" && !/\{\s*["\u201c\u201d]/.test(input) ? "That isn't a tune yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["strawsong couldn't read this. Ask your AI for a simpler tune."], { fixable: !shared }); return false;
   }
   failed = null; current = { ...recipe, ...chosen }; for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); refresh(); cheer = 0;
   $("title").textContent = recipe.name; $("line").textContent = recipe.line; document.title = `${recipe.name}, a strawsong`; canvas.setAttribute("aria-label", `${made.straws.length} animals blowing drinking straws. The tune is ${recipe.name}. Press the keys 1 to ${Math.min(9, made.straws.length)} to play.`); return true;
