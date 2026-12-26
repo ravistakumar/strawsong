@@ -41,6 +41,7 @@ export function parseRecipe(input) {
   recipe.room = num(raw.room, '"room"', 5, 40, 21);
   recipe.straws = many("straws", 12).map((c, i) => color(c, `Color ${i + 1} in "straws"`, CANDY[i % CANDY.length]));
   recipe.band = many("band", 12).map((p) => { const t = clean(p, 20).toLowerCase(); if (!PLAYERS.includes(t)) problems.push(`"${t || "?"}" can't join the band. Choose from: ${PLAYERS.join(", ")}.`); return t; });
+  if (raw.together === true) recipe.together = true; // a second straw sings along
   recipe.tune = [];
   const lines = raw.tune ?? raw.lines; let count = 0;
   if (!Array.isArray(lines) || !lines.length) problems.push('The recipe needs a "tune", for example "tune": [{ "words": "Twin- kle star", "notes": "C4 C4 G4:2" }].');

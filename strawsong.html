@@ -83,42 +83,54 @@ button:hover { border-color: var(--ink); } button:disabled { opacity: .5; cursor
 #shelf [data-mine] { background: #fffdf5; color: #1d1a22; border: 2px solid #0000; -webkit-mask: none; mask: none; outline: 0; } #shelf [data-mine][aria-current=true] { border-color: #d4145a; background: #fffdf5; color: #1d1a22; box-shadow: none; } #shelf [data-mine] span { font-size: 20px; } #shelf [data-mine] small { width: auto; padding: 0; font-size: 13px; }
 @media (max-width: 820px) { #shelf { padding-left: 10px; padding-right: 10px; } }
 @media (max-width: 820px) { .away #toast { bottom: 96px; } }
+
+/* writing a song by hand */
+#controls button { white-space: nowrap; } #yours, #done, #send { font-size: 20px; font-weight: 800; padding: 12px 26px; min-height: 58px; border: 0; background: #fff; color: var(--ink); box-shadow: 0 5px 0 #1d0f33; } #yours:hover, #done:hover, #send:hover { background: #fff08a; } #done, #send, .singing:not(.making) #yours { background: #ffe14d; } #done { display: none; } .making #done { display: block; } .making #yours, .making #send, .making #shelf, .making #title, .making #line, .tapping #go, .gift #yours { display: none !important; } .singing #go, .making #go { background: #fff; } #send:not([hidden]) ~ #x, body:has(#send:not([hidden])) #go, body:has(#send:not([hidden])) #yours { background: #fff; }
+#yours2 { width: 100%; margin-top: 14px; font-size: 18px; min-height: 52px; } .making #yours2 { visibility: hidden; } .making #what { display: block; font-size: 28px; font-weight: 800; letter-spacing: -.02em; margin: 0; line-height: 1.1; } #shelf #begin { display: none; }
+.or { border-top: 2px solid var(--tint); padding-top: 18px; font-size: 20px; } #panel section > h3 { margin-bottom: 8px; }
+.guest #panel, .guest #shelf, .guest #what { display: none !important; } .gift #words { visibility: hidden; } #gifted { position: fixed; z-index: 2; left: 0; right: 0; top: 7svh; text-align: center; color: var(--on, #fff); padding: 0 24px; pointer-events: none; } #gifted span { display: block; font-size: clamp(18px, 1.8vw, 26px); font-weight: 600; margin-bottom: 8px; } #gifted b { display: block; font-size: clamp(38px, 6vw, 84px); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
+@media (min-width: 821px) { .guest #words, .guest #controls { left: 0; } .making #controls { bottom: 252px; } .guest #controls { bottom: 40px; } .making #panel { display: none; } .making #words, .making #controls { left: 0; } .making #bench, .making #toast, .guest #toast { left: 50%; } }
+#bench { position: fixed; z-index: 3; left: calc(50% + 193px); transform: translateX(-50%); bottom: 14px; width: min(660px, calc(100vw - 414px)); background: #fff; color: var(--ink); border-radius: 26px; padding: 8px; box-shadow: 0 6px 0 #1d0f33; } #bench button { border: 0; }
+#bench .tabs { display: flex; gap: 4px; } #bench .tabs button { flex: 1; min-width: 0; padding: 4px 2px; min-height: 48px; font-size: 15px; white-space: nowrap; border-radius: 18px; } #bench .tabs span { margin-right: 6px; } #bench .tabs [aria-selected=true] { background: var(--ink); color: #fff; }
+#bench .tray { height: 156px; padding: 8px 4px 2px; display: flex; flex-direction: column; justify-content: center; gap: 10px; } #bench .row { margin: 0; gap: 6px; } #bench .row button { flex: 1 1 0; min-width: 0; padding: 4px 2px; background: var(--tint); } #bench .row [aria-pressed=true] { background: #ffe14d; box-shadow: inset 0 0 0 3px var(--ink); }
+#bench .pick { min-height: 74px; border-radius: 16px; } #bench .pick span { display: block; font-size: 27px; line-height: 1.2; } #bench .pick small { display: block; font-size: 13px; line-height: 1.15; font-weight: 700; } #bench .animals .pick { min-height: 74px; } #bench .animals [aria-pressed=false] span { opacity: .35; filter: grayscale(1); } #bench .two button { min-height: 46px; border-radius: 99px; font-size: 16px; } #bench .two .strong { background: #d4145a; color: #fff; } #bench .two .strong:disabled { opacity: .35; }
+#bench input { font-size: 18px; font-weight: 600; height: 50px; padding: 0 16px; border-radius: 99px; flex: none; } #bench .steps { justify-content: center; } #bench .steps button { flex: 0 0 46px; min-height: 46px; padding: 0; font-weight: 800; } #bench .tip { font-size: 14.5px; font-weight: 600; text-align: center; color: #5b4d73; text-wrap: balance; } #bench .big { font-size: 17px; color: var(--ink); padding: 0 12px; }
+#bench .dots { display: flex; justify-content: center; align-items: flex-end; gap: 5px; height: 70px; } #bench .dots i { width: 14px; height: 14px; border-radius: 50%; background: #d4145a; transform: translateY(calc(var(--up) * -7px)); flex: none; }
+@media (max-width: 820px) {
+  #go, #yours, #done, #send { font-size: 17px; padding: 10px 16px; min-height: 54px; } #yours2 { display: none; } #controls { gap: 8px; } #sound { width: 54px; height: 54px; } .making #what { font-size: 23px; } .making #words { top: 12px; } .guest #controls { top: calc(var(--tall) - 60px); }
+  #bench { position: absolute; left: 0; right: 0; transform: none; width: auto; bottom: auto; top: calc(var(--tall) - 218px); border-radius: 24px 24px 0 0; box-shadow: none; } .making #controls { top: calc(var(--tall) - 286px); } #toast { bottom: calc(12svh + 150px); }
+  #bench .tray.song { gap: 7px; } #bench .song .pics { flex-wrap: wrap; } #bench .song .pick { flex: 1 0 calc(33% - 6px); min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 5px; } #bench .song .pick span { font-size: 19px; } #bench .song input { height: 44px; } #bench .animals { flex-wrap: wrap; } #bench .animals .pick { flex: 1 0 calc(20% - 6px); min-height: 48px; } #bench .animals .pick small { display: none; } #bench .animals span { font-size: 25px; } #bench .two button { min-height: 44px; } #bench .tray.band { gap: 7px; }
+}
+@media (max-width: 370px) { #go, #yours, #done, #send { font-size: 15px; padding: 8px 11px; min-height: 48px; } #sound { width: 48px; height: 48px; min-height: 48px; padding: 11px; } #bench .tabs button { font-size: 13px; } #bench .tabs span { margin-right: 3px; } #bench .pick small { font-size: 12px; } }
+@media (min-width: 821px) and (max-height: 540px) { .making #controls { bottom: 206px; } #bench .tray { height: 126px; } }
+@media print { #bench { display: none !important; } }
+#bench .animals [aria-pressed=false] span { opacity: 1; filter: none; } @media (max-width: 820px) { #bench .tabs button { font-size: 14px; line-height: 1.15; } #bench .tabs span { display: block; margin: 0; font-size: 18px; } #gifted { position: absolute; top: 30px; } }
+/* on the smallest phones the straws go down behind the counter, and the buttons stand on it */
+@media (max-width: 820px) and (max-height: 640px) { .making #controls { background: #fff; padding: 8px 0 12px; width: 100%; border-radius: 24px 24px 0 0; top: calc(var(--tall) - 278px); } .making #controls #go { background: var(--tint); } .making #controls button { box-shadow: none; } #bench { border-radius: 0; } }
+.guest { --tall: 100svh; } .guest.guest #yours { background: #ffe14d; } .guest:not(.gift) #go { background: #fff; }
+#bench input { font-family: inherit; border: 2px solid #cbbce6; color: var(--ink); background: #fff; min-width: 0; } #bench input:focus { outline: 0; border-color: var(--go); } #bench .who { gap: 8px; } #bench .who label { display: flex; align-items: center; gap: 8px; font-weight: 800; flex: 3 1 0; min-width: 0; } #bench .who label + label { flex-grow: 2; } #bench .who input { flex: 1; width: 100%; }
+@media (max-width: 820px) { .guest #controls { top: calc(var(--tall) - 96px); } #bench .who input { padding: 0 12px; } } @media (max-width: 370px) { #bench input { font-size: 16px; padding: 0 12px; } #bench .who { gap: 6px; } #bench .who label { gap: 5px; font-size: 14px; } #bench .song .pick { flex-direction: column; gap: 0; line-height: 1.05; } #bench .song .pick span { font-size: 16px; } } @media (min-width: 821px) { #bench .animals .pick small { font-size: 12px; letter-spacing: -.02em; } }
+@media (max-width: 370px) { .guest #go, .guest #yours { font-size: 14px; padding: 8px 12px; } .guest #controls { gap: 6px; } }
+.ended #line { font-size: clamp(24px, 2.6vw, 38px); font-weight: 800; margin-top: 12px; color: var(--on); opacity: 1; } .example:not(.making):not(.guest) #what { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin: 0 0 8px; } .example:not(.making) #title { font-size: 18px; letter-spacing: 0; } .example:not(.making) #line { display: none; }
+#bench .steps b { align-self: center; margin-right: 4px; } #bench .dots, #bench .big { height: 72px; display: flex; align-items: center; justify-content: center; } #bench .dots { align-items: flex-end; padding-bottom: 8px; }
+#toast { bottom: 22px; } @media (max-width: 820px) { #toast { bottom: calc(12svh + 14px); } .example:not(.making):not(.guest) #what { font-size: 25px; } .guest #toast { bottom: 24px; } } @media (max-width: 370px) { .example:not(.making):not(.guest) #what { font-size: 21px; } #bench .steps button { flex-basis: 42px; } }
 </style>
 </head>
 <body>
 <canvas id="stage" role="application" tabindex="0" aria-label="A band blowing drinking straws. Press the number keys to play."></canvas>
-<div id="words"><p id="what"><b>strawsong</b> Real pan pipes from drinking straws</p><h2 id="title"></h2><p id="line"></p></div>
-<div id="controls"><button id="go"></button><button id="sound" aria-label="Turn the sound off"></button></div>
+<div id="words"><p id="what">Write somebody a silly song</p><h2 id="title"></h2><p id="line"></p></div>
+<div id="gifted" hidden><span>Someone wrote you a song</span><b></b></div>
+<div id="controls"><button id="go"></button><button id="yours">Write a song</button><button id="done">Done</button><button id="send" hidden>Send it</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<div id="bench" role="group" aria-label="Write a song" hidden></div>
 <nav id="shelf" aria-label="Example tunes"></nav>
 <aside id="panel">
   <header>
     <h1>strawsong</h1>
-    <p>Real pan pipes from drinking straws. Pick a tune with any AI, cut to the printed lengths, and play it.</p>
+    <p>Write somebody a silly song, and a band plays it on drinking straws. Send it, or cut real straws and play it yourself.</p>
+    <button id="yours2" class="main">Write a song</button>
   </header>
   <section>
-    <h2>1. What should it play?</h2>
-    <div class="switch" role="radiogroup" aria-label="Start new or change this tune">
-      <label><input type="radio" name="mode" value="new" checked><span>A new tune</span></label>
-      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
-    </div>
-    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
-    <p class="ask">Tap your AI. We copy your request and open the chat. Paste it there and send it.</p>
-    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
-    <button id="copy" class="plain">Use another AI: just copy it</button>
-    <p class="hint">Free, no account. This page keeps your words on this device. Your AI sees them when you paste them there.</p>
-  </section>
-  <section>
-    <h2>2. Bring back the answer</h2>
-    <button id="paste" data-paste>Paste the answer</button>
-    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
-    <div id="trouble" role="alert" hidden>
-      <h3></h3>
-      <button id="fix">Copy a fix request for my AI</button>
-      <ul></ul>
-    </div>
-  </section>
-  <section>
-    <h2>3. Make it for real</h2>
+    <h2>Play it on real straws</h2>
     <p class="label" id="which">Which straws do you have?</p>
     <div class="switch four" role="radiogroup" aria-labelledby="which">
       <label><input type="radio" name="straw" value="thin"><span>Thin</span></label>
@@ -133,6 +145,29 @@ button:hover { border-color: var(--ink); } button:disabled { opacity: .5; cursor
     <button id="tune">Tune my straws</button>
     <div class="row"><button id="film">Save a video</button><button id="share">Copy the link</button></div>
     <p class="hint">Scissors are sharp and short bits of straw are easy to swallow. Keep both away from small children. Dizzy? Stop and breathe.</p>
+  </section>
+  <section>
+    <h2 class="or">Or ask any AI for a tune</h2>
+    <h3>1. What should it play?</h3>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this tune">
+      <label><input type="radio" name="mode" value="new" checked><span>A new tune</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <p class="ask">Tap your AI. We copy your request and open the chat. Paste it there and send it.</p>
+    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <button id="copy" class="plain">Use another AI: just copy it</button>
+    <p class="hint">Free, no account. This page keeps your words on this device. Your AI sees them when you paste them there.</p>
+  </section>
+  <section>
+    <h3>2. Bring back the answer</h3>
+    <button id="paste" data-paste>Paste the answer</button>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <button id="fix">Copy a fix request for my AI</button>
+      <ul></ul>
+    </div>
     <button id="forget" class="plain" hidden>Forget my tunes on this device</button>
   </section>
 </aside>
@@ -229,6 +264,7 @@ function parseRecipe(input) {
   recipe.room = num(raw.room, '"room"', 5, 40, 21);
   recipe.straws = many("straws", 12).map((c, i) => color(c, `Color ${i + 1} in "straws"`, CANDY[i % CANDY.length]));
   recipe.band = many("band", 12).map((p) => { const t = clean(p, 20).toLowerCase(); if (!PLAYERS.includes(t)) problems.push(`"${t || "?"}" can't join the band. Choose from: ${PLAYERS.join(", ")}.`); return t; });
+  if (raw.together === true) recipe.together = true; // a second straw sings along
   recipe.tune = [];
   const lines = raw.tune ?? raw.lines; let count = 0;
   if (!Array.isArray(lines) || !lines.length) problems.push('The recipe needs a "tune", for example "tune": [{ "words": "Twin- kle star", "notes": "C4 C4 G4:2" }].');
@@ -381,7 +417,7 @@ const LOOK = {
   bear: { skin: "#b5713f", cheek: "#e09a63", muzzle: "#e8b98a" },
   pig: { skin: "#ff9dbb", cheek: "#ff7ba3" },
   dog: { skin: "#f3c581", cheek: "#ffdba6", muzzle: "#fff0d8" },
-  octopus: { skin: "#b273ff", cheek: "#d6acff" },
+  octopus: { skin: "#ff6a3d", cheek: "#ffb08f" },
   toast: { skin: "#ffd694", cheek: "#ffab7a" },
   cat: { skin: "#ff9f33", cheek: "#ffc37a", muzzle: "#fff0dc" },
   rabbit: { skin: "#f3ecff", cheek: "#ffb8d4", muzzle: "#ffffff" },
@@ -402,7 +438,7 @@ function face(kind, x, y, r, s = {}) {
   if (kind === "rabbit") both((d) => { oval(d * 0.4, -1.32 + puff * 0.1, 0.23, 0.72, skin, d * (0.12 + flap)); oval(d * 0.4, -1.28 + puff * 0.1, 0.11, 0.5, L.cheek, d * (0.12 + flap)); });
   if (kind === "frog") both((d) => oval(d * 0.5, -0.72, 0.42, 0.42, skin));
   if (kind === "chick") for (const [a, t] of [[-0.18, -0.4], [0.02, 0], [0.22, 0.4]]) oval(a, -1.02, 0.09, 0.28, mix(skin, "#ff8a1f", 0.35), t);
-  if (kind === "octopus") for (const d of [-1, 1]) for (const [a, b] of [[0.7, 0.62], [0.98, 0.3]]) line([[d * 0.5, 0.35], [d * a, b], [d * (a + 0.2), b - 0.22 - flap]], 0.24, dark);
+  if (kind === "octopus") for (const d of [-1, 1]) for (const [a, b] of [[1.02, 0.62], [0.78, 1.02], [0.36, 1.2]]) { line([[d * a * 0.6, 0.4], [d * a, b], [d * (a + 0.24), b + 0.06], [d * (a + 0.34), b - 0.2 - flap]], 0.27, dark); line([[d * a * 0.6, 0.4], [d * a, b], [d * (a + 0.22), b + 0.04]], 0.2, skin); }
   // the head
   if (kind === "toast") { soft([[-0.78, 0.98], [-0.86, 0.1], [-1.14, -0.36], [-0.86, -0.92], [0, -1.02], [0.86, -0.92], [1.14, -0.36], [0.86, 0.1], [0.78, 0.98]], mix("#a85a22", "#ff3b30", red * 0.4)); soft([[-0.66, 0.84], [-0.72, 0.06], [-0.96, -0.36], [-0.72, -0.76], [0, -0.85], [0.72, -0.76], [0.96, -0.36], [0.72, 0.06], [0.66, 0.84]], skin); shape([[-0.3, -1.14 - puff * 0.12], [0.26, -1.2 - puff * 0.12], [0.36, -0.86 - puff * 0.06], [-0.22, -0.8 - puff * 0.06]], "#fff3a0"); shape([[-0.3, -1.14 - puff * 0.12], [0.26, -1.2 - puff * 0.12], [0.2, -1.3 - puff * 0.12], [-0.22, -1.25 - puff * 0.12]], "#fffbd8"); }
   else oval(0, 0, 1, kind === "octopus" ? 1.02 : 0.93, skin);
@@ -744,7 +780,7 @@ class Stage {
     this.at = seats(this.plan, box);
     const clear = song ? song.box[1] + song.size * 3.6 : -1e4; // nothing floats over the words
     for (const p of this.puffs) { x.globalAlpha = Math.max(0, Math.min(1, (1.7 - p.t) * 1.4, (p.y - p.r * 1.8 - clear) / (24 * k))); x.fillStyle = mix(p.c, "#ffffff", 0.3); if (p.note) { x.font = `800 ${p.r * 4.4}px ${FONT}`; x.textAlign = "center"; x.fillText("♪", p.x, p.y); } else { x.beginPath(); x.arc(p.x, p.y, p.r * (1 + p.t * 0.6), 0, 7); x.fill(); } } x.globalAlpha = 1;
-    paint(x, drawBand(this.plan, this.at, this.moods, on(back)));
+    paint(x, drawBand(this.plan, this.at, this.moods, extra.plain ? false : on(back)));
     for (const i of this.spawn ?? []) { const s = this.at.list[i], c = this.plan.straws[i].color; if (!this.calm) for (let j = 0; j < 4; j++) this.puffs.push({ x: s.x + (j % 2 ? 1 : -1) * this.at.r * 0.5, y: s.y - this.at.r * 0.6, vx: (j % 2 ? 1 : -1) * (30 + j * 26) * k, vy: -(70 + ((i * 31 + j * 47) % 60)) * k, t: 0, c, r: (5 + ((i + j * 3) % 5) * 2) * k, note: j === (i % 4) }); } this.spawn = [];
     if (song) this.sing(x, song.box, song.size, song.at, song.phase);
     extra.after?.(x);
@@ -918,8 +954,141 @@ async function send({ title, url, text, copied, say }) {
 
 return { shelfOf, copyNow, chatTrip, send };
 })();
-// src/web/examples.js
+// src/core/song.js
 const m14 = await (async () => {
+// "Write a song for somebody": ready-made tunes with new words, your own words cut into syllables, and tunes you tapped yourself.
+const { parseRecipe, readNote, PLAYERS } = m1;
+const { plan } = m3;
+const { judge } = m5;
+const MOST = { line: 60, lines: 8, name: 16, notes: 64 };
+
+// The tunes are all older than a hundred years, so anybody may use them. {name} is who the song is for.
+const SONGS = {
+  birthday: { icon: "🎂", name: "Birthday", title: "Happy birthday, {name}", from: "Tune from 1893.", tempo: 112, background: "#5a2bd0", tune: [["Happy birthday to you,", "G3:0.75 G3:0.25 A3 G3 C4 B3:2"], ["happy birthday to you,", "G3:0.75 G3:0.25 A3 G3 D4 C4:2"], ["happy birthday, dear {name},", "G3:0.75 G3:0.25 G4 E4 C4 B3 A3:2"], ["you still smell like a shoe!", "F4:0.75 F4:0.25 E4 C4 D4 C4:2"]] },
+  thanks: { icon: "💐", name: "Thank you", title: "Thank you, {name}", from: "Tune by Beethoven, 1824.", tempo: 126, background: "#0b8f6a", tune: [["Thank you, thank you, thank you, {name},", "E4 E4 F4 G4 G4 F4 E4 D4"], ["you are better than a cake.", "C4 C4 D4 E4 E4:1.5 D4:0.5 D4:2"], ["If I had a golden medal", "E4 E4 F4 G4 G4 F4 E4 D4"], ["it would have your funny face.", "C4 C4 D4 E4 D4:1.5 C4:0.5 C4:2"]] },
+  night: { icon: "🌙", name: "Good night", title: "Good night, {name}", from: "Tune from 1761.", tempo: 96, background: "#1f3a93", tune: [["Time for bed now, little {name},", "C4 C4 G4 G4 A4 A4 G4:2"], ["no more snacks and no more games.", "F4 F4 E4 E4 D4 D4 C4:2"], ["Count the sheep and count them slow,", "G4 G4 F4 F4 E4 E4 D4:2"], ["one of them has lost a toe.", "F4 F4 E4 E4 D4 D4 C4:2"]] },
+  miss: { icon: "💌", name: "I miss you", title: "Come back, {name}", from: "Tune from 1881.", tempo: 150, background: "#d4145a", tune: [["Oh {name} is over the ocean,", "G3 E4:1.5 D4:0.5 C4 D4 C4 A3 G3 E3:3"], ["my sandwich is lonely and cold.", "G3 E4:1.5 D4:0.5 C4 C4 B3 C4 D4:4"], ["Oh {name}, I look at your pillow,", "G3 E4:1.5 D4:0.5 C4 D4 C4 A3 G3 E3:3"], ["it has a small puddle of drool.", "G3 A3 D4 C4 B3 A3 B3 C4:4"]] },
+  sorry: { icon: "🙈", name: "Sorry", title: "Sorry, {name}", from: "Tune from the 1700s.", tempo: 132, background: "#b8480a", tune: [["I am sorry, dear {name},", "G4:1.5 A4:0.5 G4 F4 E4 F4 G4:2"], ["sat on it, sat on it.", "D4 E4 F4:2 E4 F4 G4:2"], ["I am sorry, dear {name},", "G4:1.5 A4:0.5 G4 F4 E4 F4 G4:2"], ["that was your hat.", "D4:2 G4:2 E4 C4:3"]] },
+  here: { icon: "🍪", name: "Look out", title: "Here comes {name}", from: "Tune from the 1800s.", tempo: 168, background: "#0d6fb8", tune: [["Here comes {name}!", "C4 E4 F4 G4:4 R"], ["Here comes {name}!", "C4 E4 F4 G4:4 R"], ["Hide the biscuits, here comes {name}!", "C4 E4 F4 G4:2 E4:2 C4:2 E4:2 D4:4"], ["I only had eleven biscuits left", "E4 E4 D4 C4:3 C4 E4:2 G4 G4 G4 F4:4"], ["and now {name} has eaten ten.", "E4 F4 G4:2 E4:2 C4:2 D4:2 C4:4"]] },
+};
+
+// Cuts a word into the parts you sing. A good guess for English. Write "Ma-ya" to cut it yourself.
+function syllables(word) {
+  if (/[^-]-[^-]/.test(word)) return word.split("-").filter(Boolean);
+  const m = word.match(/^([^\p{L}]*)([\p{Script=Latin}']+)([^\p{L}]*)$/u); if (!m) return [word];
+  const w = m[2], low = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), odd = { every: [2], something: [4], someone: [4], everybody: [2, 5, 6], everyone: [2, 5], sometimes: [4], birthday: [5], cupcake: [3], eleven: [1, 4], biscuits: [3], biscuit: [3], lonely: [4], lovely: [4], safely: [4], homework: [4], homemade: [4], grandma: [5], grandpa: [5], people: [3], forever: [3], dearest: [4], science: [3], quiet: [3], chloe: [4], zoe: [2], everything: [2, 5], chocolate: [4, 5] }[low];
+  if (low.length !== w.length) return [word];
+  let cuts = [];
+  if (odd) cuts = odd;
+  else {
+    const vowel = (i) => /[aeiou]/.test(low[i]) || (low[i] === "y" && i > 0 && !(i + 1 < low.length && /[aeiou]/.test(low[i + 1]))), groups = [];
+    for (let i = 0; i < low.length; i++) if (vowel(i)) { const two = low.slice(i - 1, i + 1); if (i && vowel(i - 1) && groups.length && (!/^(ia|io|eo|ua|iu)$/.test(two) || /[cst]i$/.test(low.slice(i - 2, i))) && groups.at(-1)[1] === i - 1) groups.at(-1)[1] = i; else groups.push([i, i]); }
+    const last = groups.at(-1), end = low.length - 1, before = low[end - 1];
+    // A silent e at the end: "cake", "smiles", "danced".
+    if (groups.length > 1 && !/é.?$/i.test(w) && last[0] === last[1] && ((last[0] === end && low[end] === "e" && !(before === "l" && !vowel(end - 2))) || (last[0] === end - 1 && low[end - 1] === "e" && ((low[end] === "s" && !/(s|z|x|ch|sh|c|g)$/.test(low.slice(0, end - 1)) && !(low[end - 2] === "l" && !vowel(end - 3))) || (low[end] === "d" && !/[td]$/.test(low.slice(0, end - 1))))))) groups.pop();
+    for (let g = 1; g < groups.length; g++) {
+      const a = groups[g - 1][1] + 1, b = groups[g][0], n = b - a, pair = low.slice(b - 2, b); // the letters between two vowels
+      if (n <= 1) cuts.push(n === 1 && low[a] === "x" ? b : a); else if (/^(ch|sh|th|ph|wh|ck|ng)$/.test(pair) && n === 2) cuts.push(/ck|ng/.test(pair) ? b : a); else if (n > 2 && /^([bcdfgpt]r|[bcfgps]l|ch|sh|th|st)$/.test(pair)) cuts.push(b - 2); else if (low.slice(b, b + 1) === "e" && low[b - 1] === "l" && groups[g][1] === end) cuts.push(b - 2 < a ? a : b - 2); else cuts.push(b - 1);
+    }
+  }
+  const out = []; let from = 0; for (const c of cuts) if (c > from && c < w.length) { out.push(w.slice(from, c)); from = c; } out.push(w.slice(from));
+  out[0] = m[1] + out[0]; out[out.length - 1] += m[3]; return out;
+}
+// "Happy birthday" as the tune wants it: "Hap- py birth- day".
+const sung = (text) => String(text).replace(/[_{}"\\]/g, "").split(/\s+/).filter(Boolean).flatMap((w) => { const s = syllables(w); return s.map((p, i) => (i < s.length - 1 ? `${p}-` : p)); });
+
+const write = (n) => `${n.t}${n.beats === 1 ? "" : `:${Math.round(n.beats * 1000) / 1000}`}`;
+// Makes a line of notes sing any number of syllables: long notes are cut in two, and spare ones slide on or grow together.
+function fit(notes, count) {
+  const l = notes.split(" ").map((t) => ({ t: t.split(":")[0], beats: readNote(t).beats })), loud = () => l.filter((n) => n.t !== "R"), slid = new Set();
+  while (loud().length < count) { const all = loud(), end = all.at(-1), n = all.reduce((a, b) => (b.beats * (b === end ? 0.45 : 1) > a.beats * (a === end ? 0.45 : 1) + 1e-6 ? b : a)); if (n.beats < 0.25) break; const i = l.indexOf(n); l.splice(i, 1, { ...n, beats: n.beats / 2 }, { ...n, beats: n.beats / 2 }); }
+  while (loud().length - slid.size > count) {
+    let best = null; for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i]; if (a.t === "R" || b.t === "R" || slid.has(b)) continue; const same = a.t === b.t && !slid.has(a), cost = a.beats + b.beats + (same ? 0 : 3); if (!best || cost < best.cost) best = { cost, i, same }; }
+    if (!best) break; if (best.same) { l[best.i - 1].beats += l[best.i].beats; l.splice(best.i, 1); } else slid.add(l[best.i]);
+  }
+  return { notes: l.map(write).join(" "), slid: loud().map((n) => slid.has(n)) };
+}
+const named = (text, name) => text.replaceAll("{name}", name.trim() || "you");
+
+// d: { song, name, words: the lines you changed, own: a tune you tapped, title, band, together }
+const linesOf = (d) => (d.own ? d.own.map((notes, i) => ({ text: d.words[i] ?? "", notes, usual: "" })) : SONGS[d.song].tune.map(([t, notes], i) => ({ text: d.words[i] ?? named(t, d.name), notes, usual: named(t, d.name) })));
+function songOf(d) {
+  const s = SONGS[d.song], tune = linesOf(d).map((l) => { const w = sung(l.text); if (!w.length) return { words: "", notes: l.notes }; const f = fit(l.notes, w.length); let k = 0; const words = f.slid.map((on) => (on ? "_" : w[k++] ?? "_")); if (k < w.length) words[words.length - 1] += ` ${w.slice(k).join(" ")}`.replace(/ /g, "\u00a0"); return { words: words.join(" "), notes: f.notes }; });
+  return { name: (d.title || (d.own ? (d.name.trim() ? `A song for ${d.name.trim()}` : "My own tune") : named(s.title, d.name).replace(/, you$/, "").replace(/ you$/, (t) => (d.song === "here" ? " somebody" : t)))).slice(0, 40), line: d.by?.trim() ? `From ${d.by.trim().slice(0, 16)}.` : "", from: d.own ? "Tune tapped by hand." : `${s.from} New words.`, tempo: d.own ? d.pace ?? 120 : s.tempo, background: d.own ? SCALE.background : s.background, band: d.band.length ? d.band : d.own ? tappers(d.own).map((x) => x.player) : [...PLAYERS], straws: d.own ? tappers(d.own).map((x) => x.color) : [], tune, ...(d.together ? { together: true } : {}) };
+}
+// The straws you tapped, with the same animals and colors.
+const tappers = (own) => { const all = check(SCALE).plan.straws; return [...new Set(own.join(" ").split(" ").map((t) => t.split(":")[0]).filter((t) => t !== "R"))].map((t) => SCALE.tune[0].notes.split(" ").indexOf(t)).sort((a, b) => a - b).map((i) => all[i]); };
+// Who a song is from, "" when nobody signed it.
+const signed = (line) => /^From (.{1,16})\.$/.exec(line ?? "")?.[1] ?? "";
+const check = (recipe) => { const r = parseRecipe(recipe), p = plan(r); return { recipe: r, plan: p, ...judge(r, p) }; };
+
+// The straws to tap a tune on: one octave.
+const SCALE = { name: "Tap a tune", tempo: 120, background: "#0b8f6a", tune: [{ words: "", notes: "C4 D4 E4 F4 G4 A4 B4 C5" }] };
+// taps: [{ straw, at, end }] in seconds. Every tap lands on the nearest half of it.
+function tapped(taps, beat = 0.5) {
+  const l = taps.slice(0, MOST.notes); if (l.length < 3) return null; const names = SCALE.tune[0].notes.split(" "), at = l.map((t) => Math.round(((t.at - l[0].at) / beat) * 2) / 2); for (let i = 1; i < at.length; i++) at[i] = Math.max(at[i], at[i - 1] + 0.5);
+  const lines = [[]]; l.forEach((t, i) => {
+    const room = i + 1 < l.length ? at[i + 1] - at[i] : 2, held = Math.max(0.5, Math.round(((t.end - t.at) / beat) * 2) / 2), long = i + 1 < l.length ? (room <= 2 ? room : Math.min(room, Math.max(2, held), 4)) : Math.min(4, Math.max(2, held)), rest = Math.min(2, i + 1 < l.length ? room - long : 0);
+    lines.at(-1).push({ t: names[t.straw], beats: long }); if (rest >= 0.5) lines.at(-1).push({ t: "R", beats: rest });
+    if (i + 1 < l.length && lines.length < MOST.lines && ((long >= 2 && lines.at(-1).length >= 4) || lines.at(-1).filter((n) => n.t !== "R").length >= 9)) lines.push([]);
+  });
+  return lines.filter((x) => x.length).map((x) => x.map(write).join(" "));
+}
+
+// Who sings along: for every note a second straw from the same set that sounds good with it, or none.
+function partners(p) {
+  const good = [4, 3, 9, 8, 7, 5, 12, 15, 16]; return p.lines.flat().map((n) => { if (n.midi === null || n.beats < 0.5) return -1; const me = p.straws[n.straw].midi; for (const g of good) for (const way of [-1, 1]) { const i = p.straws.findIndex((s) => s.midi === me + g * way); if (i >= 0) return i; } return -1; });
+}
+
+return { MOST, SONGS, syllables, sung, fit, named, linesOf, songOf, signed, check, SCALE, tapped, partners };
+})();
+// src/web/bench.js
+const m15 = await (async () => {
+// "Write a song": who it is for, which tune, your own words, who is in the band, or a tune you tap yourself. Every change is heard at once.
+const { SONGS, SCALE, MOST, songOf, linesOf, check, tapped } = m14;
+const { PLAYERS } = m1;
+const HINT = { song: "Pick a song.", words: "Any words fit.", band: "Who plays?", tap: "Tap a tune." }, TABS = { song: ["🎤", "Song"], words: ["💬", "Words"], band: ["🐮", "Band"], tap: ["👆", "Tap it"] };
+const LOOKS = { cow: "🐮", bear: "🐻", pig: "🐷", dog: "🐶", octopus: "🐙", toast: "🍞", cat: "🐱", rabbit: "🐰", frog: "🐸", chick: "🐥" };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, press = (b, label, on) => { b.setAttribute("aria-label", label); b.title = label; b.setAttribute("aria-pressed", String(on)); return b; };
+
+// "show" puts a recipe on the stage. "sing" plays it, or only one line of it. "hush" stops. "tick" starts and stops the clicking beat.
+function writingRoom({ box, show, sing, hush, tick, say, hint, time }) {
+  const blank = () => ({ song: "birthday", name: "", words: {}, own: null, title: "", band: [], together: true, by: "" }); let d = blank(), tab = "song", at = 0, taps = null, later, open = false;
+  const put = () => { const r = check(songOf(d)); if (!r.works) return false; show(r.recipe); return true; };
+  const called = () => Math.max(0, SONGS[d.song].tune.findIndex(([t]) => t.includes("{name}"))), heading = () => hint(tab === "song" && d.name && !d.own ? songOf(d).name : HINT[tab]); // the first line with the name in it
+  function change(next, line) { const was = d; d = { ...d, ...next }; let ok = false; try { ok = put(); } catch { /* it stays as it was */ } if (!ok) { d = was; put(); say("That doesn't fit the straws. Try something shorter."); return false; } heading(); if (line !== null) sing(line); return true; }
+  const typed = (f) => { clearTimeout(later); if (!open || f.value.trim() === f.kept) return; f.kept = f.value.trim(); f.set(f.kept); };
+  function field(label, value, most, hold, set) { const f = el("input", { type: "text", maxLength: most, value, placeholder: hold, autocomplete: "off", enterKeyHint: "done", kept: value.trim(), set }); f.setAttribute("aria-label", label); f.onkeydown = (e) => { if (e.key === "Enter") f.blur(); }; f.oninput = () => { clearTimeout(later); later = setTimeout(() => typed(f), 900); }; f.onchange = () => typed(f); return f; }
+  const settle = () => { for (const f of [...box.querySelectorAll("input")]) if (f.set) typed(f); };
+  const pick = (icon, name, on, act) => { const b = press(el("button", { className: "pick" }, el("span", { textContent: icon }), el("small", { textContent: name })), name, on); b.onclick = act; return b; };
+  const rows = {
+    song: () => [el("div", { className: "row who" }, el("label", {}, "For", field("Who is it for?", d.name, MOST.name, "Maya", (v) => change({ name: v }, d.own ? null : called()))), el("label", {}, "from", field("Who is it from?", d.by, MOST.name, "you", (v) => { d = { ...d, by: v }; }))), el("div", { className: "row pics" }, ...Object.entries(SONGS).map(([k, s]) => pick(s.icon, s.name, !d.own && d.song === k, () => { settle(); if (change({ song: k, own: null, words: {}, title: "" }, undefined)) { at = 0; draw(); } })))],
+    words: () => { const all = linesOf(d); at = Math.min(at, all.length - 1); const steps = el("div", { className: "row steps" }, el("b", { textContent: "Line" }), ...all.map((l, i) => { const b = press(el("button", { textContent: String(i + 1) }), `Line ${i + 1}: ${l.text || "no words yet"}`, i === at); b.onclick = () => { settle(); at = i; draw(); sing(i); }; return b; }));
+      return [...(all.length > 1 ? [steps] : []), field(`Line ${at + 1}`, all[at].text, MOST.line, "la la la", (v) => { const i = at; change({ words: { ...d.words, [i]: v || (d.own ? "" : undefined) } }, i); if (!v && !d.own) draw(); }), el("p", { className: "tip", textContent: d.own ? "Words for the tune you tapped." : "Short or long, the tune makes room." })]; },
+    band: () => { const all = !d.band.length; return [el("div", { className: "row pics animals" }, ...PLAYERS.map((p) => pick(LOOKS[p], p, all || d.band.includes(p), () => { const now = all ? [p] : d.band.includes(p) ? d.band.filter((x) => x !== p) : [...d.band, p]; if (change({ band: now.length === PLAYERS.length ? [] : now }, 0)) draw(); }))), el("div", { className: "row two" }, press(el("button", { textContent: "One at a time", onclick: () => { if (change({ together: false }, 0)) draw(); } }), "One at a time", !d.together), press(el("button", { textContent: "Two together", onclick: () => { if (change({ together: true }, 0)) draw(); } }), "Two together", d.together))]; },
+    tap: () => { const n = taps?.length ?? 0, dots = el("div", { className: "dots" }, ...(taps ?? []).slice(-24).map((t) => { const i = el("i"); i.style.setProperty("--up", t.straw); return i; })); dots.setAttribute("aria-hidden", "true"); return [n ? dots : el("p", { className: "tip big", textContent: `Tap the animals up there${matchMedia("(pointer: fine)").matches ? ", or press 1 to 8" : ""}. The beat starts with your first tap.` }), el("div", { className: "row two" }, el("button", { textContent: "Start over", disabled: !n, onclick: () => { tick(false); taps = []; hush(); draw(); } }), el("button", { className: "strong", textContent: "Play my tune", disabled: n < 3, onclick: keepTune }))]; },
+  };
+  function keepTune() { tick(false); const own = tapped(taps); if (!own) return; taps = null; at = 0; tab = "words"; if (change({ own, words: {}, title: "", band: [] }, undefined)) draw(); }
+  function draw() {
+    heading(); const tabs = el("div", { className: "tabs" }); tabs.setAttribute("role", "tablist");
+    for (const [k, [icon, name]] of Object.entries(TABS)) { const b = el("button", {}, el("span", { textContent: icon }), name); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === k)); b.onclick = () => go(k); tabs.append(b); }
+    box.replaceChildren(tabs, el("div", { className: `tray ${tab}` }, ...rows[tab]())); document.body.classList.toggle("tapping", tab === "tap");
+  }
+  function go(k) { settle(); if (k === tab) return; if (tab === "tap") { tick(false); taps = null; put(); } tab = k; if (k === "tap") { hush(); taps = []; show(check(SCALE).recipe); } draw(); }
+  return {
+    get tapping() { return open && tab === "tap"; },
+    // A tap on the stage: down with the straw, up without one.
+    tap(key, straw) { if (!taps) return; if (straw === undefined) { const t = taps.findLast((x) => x.key === key && !x.up); if (t) { t.up = true; t.end = time(); } return; } if (taps.length >= MOST.notes) { say("That is a long tune already. Play it."); return; } if (!taps.length) tick(true); const now = time(); taps.push({ key, straw, at: now, end: now + 0.4 }); draw(); },
+    start(old) { d = old ? structuredClone(old) : blank(); tab = old ? "words" : "song"; at = 0; taps = null; open = true; box.hidden = false; put(); draw(); },
+    done() { if (tab === "tap") { if (taps?.length >= 3) keepTune(); else { tick(false); taps = null; put(); } } settle(); open = false; box.hidden = true; document.body.classList.remove("tapping"); return { recipe: check(songOf(d)).recipe, song: structuredClone(d), label: d.name.trim() || SONGS[d.song].name }; },
+    leave() { tick(false); clearTimeout(later); open = false; taps = null; box.hidden = true; document.body.classList.remove("tapping"); },
+  };
+}
+
+return { writingRoom };
+})();
+// src/web/examples.js
+const m16 = await (async () => {
 const EXAMPLES = {"birthday": {"name":"Birthday, With Glue","line":"Nobody asked who baked it.","from":"Tune from 1893. New words, mostly.","tempo":112,"background":"#5a2bd0","band":["cow","bear","pig","dog","toast","cat","frog","chick"],"straws":["#ffd21f","#ffffff","#38e0c8","#ff8fc4"],"tune":[{"words":"Hap- py birth- day to you,","notes":"G3:0.75 G3:0.25 A3 G3 C4 B3:2"},{"words":"now the cake's made of glue,","notes":"G3:0.75 G3:0.25 A3 G3 D4 C4:2"},{"words":"and the can- dles have melt- ed.","notes":"G3:0.75 G3:0.25 G4 E4 C4 B3 A3:2"},{"words":"Hap- py birth- day to you!","notes":"F4:0.75 F4:0.25 E4 C4 D4 C4:2"}]},
 "fridge": {"name":"The Fridge at Midnight","line":"Every floorboard in this house works for my mother.","from":"Tune by Edvard Grieg, 1875. New words.","tempo":116,"background":"#14265e","band":["bear","octopus","cat"],"straws":["#ffd21f","#38e0c8","#ff5fa2"],"tune":[{"words":"Tip- py- toe a- cross the floor, past the cat, past the door.","notes":"A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 C4:0.5 E4 Eb4:0.5 B3:0.5 Eb4 D4:0.5 Bb3:0.5 D4"},{"words":"Some- one left a pie in here and now the pie is gone.","notes":"A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 C4:0.5 E4:0.5 A4:0.5 G4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:2"},{"words":"Choc- 'late cake and half a ham, bit of fish, spoon of jam.","notes":"A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 C4:0.5 E4 Eb4:0.5 B3:0.5 Eb4 D4:0.5 Bb3:0.5 D4"},{"words":"Some- thing moved. Is some- one there? Oh. Hel- lo, Mum. Good night.","notes":"A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 C4:0.5 E4:0.5 A4:0.5 G4:0.5 E4:0.5 C4:0.5 E4:0.5 A4:2"}]},
 "toast": {"name":"Ode to Toast","line":"Beethoven wrote the tune. He was clearly hungry.","from":"Tune by Beethoven, 1824. New words.","tempo":132,"background":"#c9185f","band":["bear","cow","toast","cat","frog","chick"],"tune":[{"words":"Gold- en toast, you pop so proud- ly, but- ter run- ning down my sleeve.","notes":"E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:0.5 D4:2"},{"words":"If you land with but- ter down- ward, I will eat you, I be- lieve.","notes":"E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:0.5 C4:2"},{"words":"Crunch, crunch, crunch, crunch, crumbs up- on the chair, crumbs in- side my hair, I don't care!","notes":"D4 D4 E4 C4 D4 E4:0.5 F4:0.5 E4 C4 D4 E4:0.5 F4:0.5 E4 D4 C4 D4 G3:2"},{"words":"Gold- en toast, you are per- fec- tion. On- ly toast will nev- er leave.","notes":"E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:0.5 C4:2"}]},
@@ -941,11 +1110,13 @@ const { chatPrompt, changePrompt, fixPrompt } = m9;
 const { FONT, Stage } = m10;
 const { beat, clock, isMuted, mute, note, ready, shake, tape, wake } = m11;
 const { copyNow, send, shelfOf, chatTrip } = m13;
-const { EXAMPLES } = m14;
+const { partners, signed } = m14;
+const { writingRoom } = m15;
+const { EXAMPLES } = m16;
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), brush = canvas.getContext("2d"), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const stage = new Stage(calm);
-let current = null, made = null, notes = [], problems = [], failed = null, link = "", film = null, show = null, own = 0, chosen = {}, follow = 0, cheer = 0;
+let current = null, made = null, notes = [], problems = [], failed = null, link = "", film = null, show = null, own = 0, chosen = {}, follow = 0, cheer = 0, making = false, gift = false, guest = false, was = null, clicks = null, played = false;
 const pressed = new Map(); // what is held down: a finger or a key, and the straw it blows
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
@@ -960,25 +1131,27 @@ const spb = (recipe) => 60 / recipe.tempo;
 function perform(list, pace, wait = 0.12) {
   wake(); for (const n of list) if (n.midi !== null) ready(made.straws[n.straw].hz, Math.max(0.12, n.beats * pace * 0.97));
   const t0 = clock() + wait, off = [], long = list.at(-1).at + list.at(-1).beats - list[0].at, first = list[0].at;
-  for (const n of list) if (n.midi !== null) off.push(note(made.straws[n.straw].hz, Math.max(0.12, n.beats * pace * 0.97), wait + (n.at - first) * pace));
+  for (const n of list) if (n.midi !== null) for (const [i, loud] of [[n.straw, n.pal >= 0 ? 0.33 : 0.36], [n.pal, 0.17]]) if (i >= 0) off.push(note(made.straws[i].hz, Math.max(0.12, n.beats * pace * 0.97), wait + (n.at - first) * pace, loud));
   for (let b = 0; b < long; b++) { off.push(beat(wait + b * pace, b % 4 === 0)); if (b + 0.5 < long) off.push(shake(wait + (b + 0.5) * pace)); off.push(shake(wait + b * pace, 0.05)); }
   return { t0, pace, list, long: long * pace, first, stop: () => off.forEach((f) => f()) };
 }
 function moment(s) { // where in the tune we are
   const b = (clock() - s.t0) / s.pace + s.first; let at = null; for (const n of s.list) if (n.midi !== null && n.at <= b + 1e-6) at = n; const sounding = at && b < at.at + Math.max(0.2, at.beats * 0.94);
-  return { at: at ? notes.indexOf(at) : notes.indexOf(s.list.find((n) => n.midi !== null)), blowing: new Set(sounding ? [at.straw] : []), phase: at ? Math.min(1, (b - at.at) / Math.min(1, at.beats)) : 0, over: b > s.first + s.long / s.pace + 0.2 };
+  return { at: at ? notes.indexOf(at) : notes.indexOf(s.list.find((n) => n.midi !== null)), blowing: new Set(sounding ? [at.straw, ...(at.pal >= 0 ? [at.pal] : [])] : []), phase: at ? Math.min(1, (b - at.at) / Math.min(1, at.beats)) : 0, over: b > s.first + s.long / s.pace + 0.2 };
 }
 function halt() { if (!show) return; show.stop(); show = null; follow = 0; label(); }
-function label() { $("go").textContent = show ? "Stop" : "Play the tune"; }
-$("go").onclick = () => { if (film || !made) return; if (show) { halt(); return; } release(); cheer = 0; show = perform(made.lines.flat(), spb(current)); label(); };
+function label() { $("go").textContent = gift ? "Play my song" : show ? "Stop" : played ? "Play it again" : "Play the tune"; document.body.classList.toggle("singing", !!show); }
+$("go").onclick = () => { if (film || !made) return; if (show) { halt(); return; } if (gift) { gift = false; document.body.classList.remove("gift"); $("gifted").hidden = true; } sing(); };
+function sing(line) { document.body.classList.remove("ended"); halt(); release(); cheer = 0; played = true; show = perform(line === undefined ? made.lines.flat() : made.lines[line], spb(current)); label(); }
 
 // Playing by hand. If the right straws are played in order, the words follow along.
 function press(key, i) {
-  if (film || i < 0 || i >= (made?.straws.length ?? 0)) return; if (show) halt(); const old = pressed.get(key); if (old?.i === i) return; old?.stop(); cheer = 0;
+  if (film || i < 0 || i >= (made?.straws.length ?? 0)) return; if (gift) { $("go").onclick(); return; } if (show) halt(); const old = pressed.get(key); if (old?.i === i) return; old?.stop(); cheer = 0;
   pressed.set(key, { i, stop: note(made.straws[i].hz, 4.2) });
+  if (writer.tapping) { writer.tap(key, i); return; }
   if (notes[follow]?.straw === i) { follow++; if (follow === notes.length) { cheer = 2.4; follow = 0; toast("You played the whole tune!"); } }
 }
-function release(key) { if (key === undefined) { for (const p of pressed.values()) p.stop(); pressed.clear(); } else { pressed.get(key)?.stop(); pressed.delete(key); } }
+function release(key) { if (key === undefined) { for (const p of pressed.values()) p.stop(); pressed.clear(); } else { if (pressed.has(key) && writer.tapping) writer.tap(key); pressed.get(key)?.stop(); pressed.delete(key); } }
 const spot = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 canvas.addEventListener("pointerdown", (e) => { const i = stage.hit(...spot(e)); if (i < 0) return; if (e.pointerType !== "touch") canvas.setPointerCapture(e.pointerId); press(e.pointerId, i); });
 canvas.addEventListener("pointermove", (e) => { const q = spot(e); stage.eye = q; const i = stage.hit(...q); if (pressed.has(e.pointerId)) { if (i >= 0) press(e.pointerId, i); } else canvas.style.cursor = i >= 0 ? "pointer" : ""; });
@@ -989,6 +1162,18 @@ const KEYS = ["Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit
 addEventListener("keydown", (e) => { const i = KEYS.indexOf(e.code); if (i < 0 || e.repeat || e.metaKey || e.ctrlKey || e.altKey || typingIn(e) || $("tuner").open) return; e.preventDefault(); press(e.code, i); });
 addEventListener("keyup", (e) => release(e.code)); addEventListener("blur", () => release());
 
+// Writing a song by hand. A friend's visit shows the band, one name and one button.
+const songs = () => { const n = $("shelf").querySelector("[aria-current=true]")?.dataset.mine?.slice(4); return n === undefined ? null : kept.list()[n]?.song ?? null; };
+function visit(on) { guest = on; document.body.classList.toggle("guest", on); $("yours").textContent = on ? "Write one back" : songs() ? "Edit" : "Write a song"; }
+const WHAT = $("what").textContent; function make(on) { making = on; document.body.classList.toggle("making", on); if (on) $("send").hidden = true; else $("what").textContent = WHAT; }
+const writer = writingRoom({
+  box: $("bench"), say: toast, hint: (t) => { $("what").textContent = t; }, time: () => clock(), sing, hush() { halt(); release(); }, show(r) { open(r); },
+  tick(on) { clearInterval(clicks?.timer); clicks?.off.forEach((f) => f()); clicks = null; if (!on) return; wake(); const t0 = clock(); let n = 1; clicks = { off: [], timer: setInterval(() => { while (n * 0.5 < clock() - t0 + 0.6) { const w = t0 + n * 0.5 - clock(); if (w > 0) clicks.off = [...clicks.off.slice(-8), beat(w, n % 4 === 0)]; n++; } }, 120) }; },
+});
+$("yours").onclick = $("yours2").onclick = () => { if (film || making) return; wake(); if (innerWidth <= 820) scrollTo({ top: 0 }); const old = guest ? null : songs(); was = { recipe: current, key: $("shelf").querySelector("[aria-current=true]")?.dataset.key ?? null }; halt(); release(); visit(false); make(true); writer.start(old); };
+$("done").onclick = () => { const r = writer.done(); make(false); open(r.recipe); kept.keep({ name: r.label, text: JSON.stringify(r.recipe), song: r.song }); history.replaceState(null, "", location.pathname + location.search); showMine("mine0"); $("yours").textContent = "Edit"; $("send").hidden = false; sing(); };
+$("send").onclick = () => $("share").onclick();
+
 let last = 0;
 function tick(now) {
   const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
@@ -996,28 +1181,28 @@ function tick(now) {
   else if (made) {
     const dpr = Math.min(2, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight; if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     let m = { at: follow, blowing: new Set([...pressed.values()].map((p) => p.i)), phase: calm ? 0 : (stage.time * 0.9) % 1 };
-    if (show) { m = moment(show); if (m.over) { halt(); cheer = 2.4; } } cheer = Math.max(0, cheer - dt);
+    if (show) { m = moment(show); if (m.over) { halt(); cheer = guest ? 1e9 : 2.4; document.body.classList.toggle("ended", guest); } } cheer = Math.max(0, cheer - dt);
     stage.step(dt, m.blowing, cheer > 0); brush.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const wide = innerWidth > 820, left = wide ? 386 : 0, size = wide ? Math.min(28, Math.max(20, (W - left) / 38)) : 18, top = $("words").offsetTop + $("words").offsetHeight + (wide ? 18 : 12), foot = $("controls").offsetTop - 14, pad = wide ? 40 : 8, most = Math.min(W - left - pad * 2, made.straws.length * 128);
-    const mid = left + (W - left) / 2; stage.draw(brush, W, H, [mid - most / 2, top + size * 3.4, mid + most / 2, foot], { box: [left + 14, top, W - 14], size, at: m.at, phase: m.phase });
+    const wide = innerWidth > 820, left = wide && !guest && !making ? 386 : 0, size = wide ? Math.min(28, Math.max(20, (W - left) / 38)) : 18, top = $("words").offsetTop + $("words").offsetHeight + (wide ? 18 : 12), foot = $("controls").offsetTop - 14 + (making && !wide && H < 640 ? (made.straws.length > 5 ? 100 : 60) : 0), pad = wide ? 40 : 8, most = Math.min(W - left - pad * 2, made.straws.length * 128);
+    const mid = left + (W - left) / 2; stage.draw(brush, W, H, [mid - most / 2, gift ? $("gifted").offsetTop + $("gifted").offsetHeight + 16 : making && writer.tapping ? top : top + size * 3.4, mid + most / 2, foot], gift || cheer > 100 || (making && writer.tapping) ? null : { box: [left + 14, top, W - 14], size, at: m.at, phase: m.phase }, { plain: guest || making });
   }
   requestAnimationFrame(tick);
 }
 
 function refresh(keep = false) { // after the straws, the room or the way of blowing changed
-  halt(); release(); made = plan(current, own, keep && made ? made.shift : null); notes = made.lines.flat().filter((n) => n.midi !== null); follow = 0; stage.load(current, made); const r = judge(current, made); if (!r.works) trouble("Almost. Send your AI this:", r.problems); else if (!failed) trouble("", []);
+  halt(); release(); made = plan(current, own, keep && made ? made.shift : null); notes = made.lines.flat().filter((n) => n.midi !== null); follow = 0; { const pals = current.together ? partners(made) : null; made.lines.flat().forEach((n, i) => { n.pal = pals ? pals[i] : -1; }); } stage.load(current, made); const r = judge(current, made); if (!r.works) trouble("Almost. Send your AI this:", r.problems); else if (!failed) trouble("", []);
   document.body.style.setProperty("--back", current.background); document.body.style.setProperty("--on", on(current.background)); document.body.style.setProperty("--soft", mix(current.background, on(current.background), 0.16));
   const mm = made.straws.map((s) => s.cut / 10); $("facts").textContent = r.works ? `${made.straws.length} notes, cut from ${made.from.length} drinking straw${made.from.length === 1 ? "" : "s"}. Cut them ${mm.at(-1).toFixed(1)} to ${mm[0].toFixed(1)} cm long.${r.tips.length ? ` ${r.tips.join(" ")}` : ""}` : ""; $("print").disabled = $("tune").disabled = $("film").disabled = !r.works;
   const named = typeof current.straw === "string"; document.querySelectorAll("[name=straw]").forEach((q) => { q.checked = q.value === (named ? current.straw : "own"); }); $("flat").hidden = named; if (!named && document.activeElement !== $("across")) $("across").value = Math.round(((current.straw + 0.4) * Math.PI) / 2 * 2) / 2; if (document.activeElement !== $("room")) $("room").value = current.room;
   makeLink(); return r;
 }
-function open(input, { key = null, shared = false } = {}) {
+function open(input, { key = null, shared = false, own: agent = false } = {}) {
   let recipe;
   try { recipe = parseRecipe(input); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
     trouble(typeof input === "string" && !/\{\s*["\u201c\u201d]/.test(input) ? "That isn't a tune yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["strawsong couldn't read this. Ask your AI for a simpler tune."], { fixable: !shared }); return false;
   }
-  failed = null; current = { ...recipe, ...chosen }; for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); refresh(); cheer = 0;
+  failed = null; current = { ...recipe, ...chosen }; for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); played = false; document.body.classList.toggle("example", Object.hasOwn(EXAMPLES, key ?? "")); document.body.classList.remove("ended"); const fine = refresh().works; cheer = 0; gift = shared && fine && !agent; visit(gift); document.body.classList.toggle("gift", gift); $("gifted").hidden = !gift; $("gifted").lastChild.textContent = recipe.name; { const by = signed(recipe.line); $("gifted").firstChild.textContent = by ? `${by} wrote you a song` : "Someone wrote you a song"; } $("send").hidden = true; label();
   $("title").textContent = recipe.name; $("line").textContent = recipe.line; document.title = `${recipe.name}, a strawsong`; canvas.setAttribute("aria-label", `${made.straws.length} animals blowing drinking straws. The tune is ${recipe.name}. Press the keys 1 to ${Math.min(9, made.straws.length)} to play.`); return true;
 }
 
@@ -1104,7 +1289,7 @@ $("film").onclick = () => {
       const lift = chord ? Math.min(1, closing * 4) : 0;
       stage.draw(x, 1080, 1080, [50, chord ? 190 : 310, 1030, 1050 - 140 * lift], chord ? null : { box: [30, 190, 1050], size: 38, at: m.at, phase: m.phase }, { after() {
         caption(x, recipe.name, 92, 66, ink); caption(x, `Real pan pipes from ${made.from.length} drinking straws`, 148, 36, ink, 600);
-        if (chord) { x.fillStyle = "#1d0f33"; x.fillRect(0, 1080 - 130 * lift, 1080, 130); caption(x, "Ask any AI for yours, then play it: strawsong", 1080 - 130 * lift + 80, 42, "#ffe14d"); }
+        if (chord) { x.fillStyle = "#1d0f33"; x.fillRect(0, 1080 - 130 * lift, 1080, 130); caption(x, "Write yours, then play it on straws: strawsong", 1080 - 130 * lift + 80, 42, "#ffe14d"); }
       } });
       $("film").textContent = `Stop filming (${Math.ceil(Math.max(0, act.long + 2.6 - t))} s)`; if (closing > 2.5 && rec.state === "recording") rec.stop();
       brush.setTransform(1, 0, 0, 1, 0, 0); canvas.width = Math.round(canvas.clientWidth); canvas.height = Math.round(canvas.clientHeight); brush.fillStyle = recipe.background; brush.fillRect(0, 0, canvas.width, canvas.height); const wide = innerWidth > 820, left = wide ? 386 : 0, s = Math.min(canvas.width - left - 20, canvas.height - 40); brush.drawImage(c, left + (canvas.width - left - s) / 2, (canvas.height - s) / 2, s, s);
@@ -1124,7 +1309,7 @@ async function unpack(s) {
 // The link is made as soon as a tune opens, because Safari only allows copying right at the click.
 function makeLink() { const r = current; link = ""; if (online) pack(r).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#tune=${z}`; }, () => {}); }
 if (!online) $("share").textContent = "Copy to share";
-$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Send it to someone with straws.", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(current, null, 2), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
+$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Now send it.", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(current, null, 2), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new tune."], { fixable: false });
 async function fromLink() {
   if (!location.hash.startsWith("#tune=")) return false; const m = location.hash.match(/^#tune=([\w-]+)$/) ?? [];
@@ -1142,7 +1327,7 @@ function showMine(now = "") {
     b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
   });
 }
-$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { const mid = making; if (mid) { writer.leave(); make(false); } kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(mid); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }; $("shelf").append(b);
@@ -1152,7 +1337,8 @@ label();
 { const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), Object.assign(document.createElement("small"), { textContent: "Make your own" })); b.onclick = () => { $("wish").scrollIntoView({ block: "center" }); $("wish").focus({ preventScroll: true }); }; $("shelf").prepend(b); }
 showMine();
 const given = $("tune-recipe"); // set when an AI agent saved this page with a tune inside
-if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true }))) open(r, { key }); if (location.hash.startsWith("#tune=")) brokenLink(); }
+if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true, own: true }))) open(r, { key }); if (location.hash.startsWith("#tune=")) brokenLink(); }
+addEventListener("click", () => $("toast").classList.remove("on"), true); // a message never covers what comes next
 requestAnimationFrame(tick);
 window.strawsong = { stage, get made() { return made; }, get show() { return show; }, get follow() { return follow; }, get own() { return own; } };
 

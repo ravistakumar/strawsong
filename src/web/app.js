@@ -9,11 +9,13 @@ import { chatPrompt, changePrompt, fixPrompt } from "../core/prompt.js";
 import { FONT, Stage } from "./scene.js";
 import { beat, clock, isMuted, mute, note, ready, shake, tape, wake } from "./sound.js";
 import { copyNow, send, shelfOf, chatTrip } from "./trip.js";
+import { partners, signed } from "../core/song.js";
+import { writingRoom } from "./bench.js";
 import { EXAMPLES } from "./examples.js";
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), brush = canvas.getContext("2d"), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const stage = new Stage(calm);
-let current = null, made = null, notes = [], problems = [], failed = null, link = "", film = null, show = null, own = 0, chosen = {}, follow = 0, cheer = 0;
+let current = null, made = null, notes = [], problems = [], failed = null, link = "", film = null, show = null, own = 0, chosen = {}, follow = 0, cheer = 0, making = false, gift = false, guest = false, was = null, clicks = null, played = false;
 const pressed = new Map(); // what is held down: a finger or a key, and the straw it blows
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
@@ -28,25 +30,27 @@ const spb = (recipe) => 60 / recipe.tempo;
 function perform(list, pace, wait = 0.12) {
   wake(); for (const n of list) if (n.midi !== null) ready(made.straws[n.straw].hz, Math.max(0.12, n.beats * pace * 0.97));
   const t0 = clock() + wait, off = [], long = list.at(-1).at + list.at(-1).beats - list[0].at, first = list[0].at;
-  for (const n of list) if (n.midi !== null) off.push(note(made.straws[n.straw].hz, Math.max(0.12, n.beats * pace * 0.97), wait + (n.at - first) * pace));
+  for (const n of list) if (n.midi !== null) for (const [i, loud] of [[n.straw, n.pal >= 0 ? 0.33 : 0.36], [n.pal, 0.17]]) if (i >= 0) off.push(note(made.straws[i].hz, Math.max(0.12, n.beats * pace * 0.97), wait + (n.at - first) * pace, loud));
   for (let b = 0; b < long; b++) { off.push(beat(wait + b * pace, b % 4 === 0)); if (b + 0.5 < long) off.push(shake(wait + (b + 0.5) * pace)); off.push(shake(wait + b * pace, 0.05)); }
   return { t0, pace, list, long: long * pace, first, stop: () => off.forEach((f) => f()) };
 }
 function moment(s) { // where in the tune we are
   const b = (clock() - s.t0) / s.pace + s.first; let at = null; for (const n of s.list) if (n.midi !== null && n.at <= b + 1e-6) at = n; const sounding = at && b < at.at + Math.max(0.2, at.beats * 0.94);
-  return { at: at ? notes.indexOf(at) : notes.indexOf(s.list.find((n) => n.midi !== null)), blowing: new Set(sounding ? [at.straw] : []), phase: at ? Math.min(1, (b - at.at) / Math.min(1, at.beats)) : 0, over: b > s.first + s.long / s.pace + 0.2 };
+  return { at: at ? notes.indexOf(at) : notes.indexOf(s.list.find((n) => n.midi !== null)), blowing: new Set(sounding ? [at.straw, ...(at.pal >= 0 ? [at.pal] : [])] : []), phase: at ? Math.min(1, (b - at.at) / Math.min(1, at.beats)) : 0, over: b > s.first + s.long / s.pace + 0.2 };
 }
 function halt() { if (!show) return; show.stop(); show = null; follow = 0; label(); }
-function label() { $("go").textContent = show ? "Stop" : "Play the tune"; }
-$("go").onclick = () => { if (film || !made) return; if (show) { halt(); return; } release(); cheer = 0; show = perform(made.lines.flat(), spb(current)); label(); };
+function label() { $("go").textContent = gift ? "Play my song" : show ? "Stop" : played ? "Play it again" : "Play the tune"; document.body.classList.toggle("singing", !!show); }
+$("go").onclick = () => { if (film || !made) return; if (show) { halt(); return; } if (gift) { gift = false; document.body.classList.remove("gift"); $("gifted").hidden = true; } sing(); };
+function sing(line) { document.body.classList.remove("ended"); halt(); release(); cheer = 0; played = true; show = perform(line === undefined ? made.lines.flat() : made.lines[line], spb(current)); label(); }
 
 // Playing by hand. If the right straws are played in order, the words follow along.
 function press(key, i) {
-  if (film || i < 0 || i >= (made?.straws.length ?? 0)) return; if (show) halt(); const old = pressed.get(key); if (old?.i === i) return; old?.stop(); cheer = 0;
+  if (film || i < 0 || i >= (made?.straws.length ?? 0)) return; if (gift) { $("go").onclick(); return; } if (show) halt(); const old = pressed.get(key); if (old?.i === i) return; old?.stop(); cheer = 0;
   pressed.set(key, { i, stop: note(made.straws[i].hz, 4.2) });
+  if (writer.tapping) { writer.tap(key, i); return; }
   if (notes[follow]?.straw === i) { follow++; if (follow === notes.length) { cheer = 2.4; follow = 0; toast("You played the whole tune!"); } }
 }
-function release(key) { if (key === undefined) { for (const p of pressed.values()) p.stop(); pressed.clear(); } else { pressed.get(key)?.stop(); pressed.delete(key); } }
+function release(key) { if (key === undefined) { for (const p of pressed.values()) p.stop(); pressed.clear(); } else { if (pressed.has(key) && writer.tapping) writer.tap(key); pressed.get(key)?.stop(); pressed.delete(key); } }
 const spot = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 canvas.addEventListener("pointerdown", (e) => { const i = stage.hit(...spot(e)); if (i < 0) return; if (e.pointerType !== "touch") canvas.setPointerCapture(e.pointerId); press(e.pointerId, i); });
 canvas.addEventListener("pointermove", (e) => { const q = spot(e); stage.eye = q; const i = stage.hit(...q); if (pressed.has(e.pointerId)) { if (i >= 0) press(e.pointerId, i); } else canvas.style.cursor = i >= 0 ? "pointer" : ""; });
@@ -57,6 +61,18 @@ const KEYS = ["Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit
 addEventListener("keydown", (e) => { const i = KEYS.indexOf(e.code); if (i < 0 || e.repeat || e.metaKey || e.ctrlKey || e.altKey || typingIn(e) || $("tuner").open) return; e.preventDefault(); press(e.code, i); });
 addEventListener("keyup", (e) => release(e.code)); addEventListener("blur", () => release());
 
+// Writing a song by hand. A friend's visit shows the band, one name and one button.
+const songs = () => { const n = $("shelf").querySelector("[aria-current=true]")?.dataset.mine?.slice(4); return n === undefined ? null : kept.list()[n]?.song ?? null; };
+function visit(on) { guest = on; document.body.classList.toggle("guest", on); $("yours").textContent = on ? "Write one back" : songs() ? "Edit" : "Write a song"; }
+const WHAT = $("what").textContent; function make(on) { making = on; document.body.classList.toggle("making", on); if (on) $("send").hidden = true; else $("what").textContent = WHAT; }
+const writer = writingRoom({
+  box: $("bench"), say: toast, hint: (t) => { $("what").textContent = t; }, time: () => clock(), sing, hush() { halt(); release(); }, show(r) { open(r); },
+  tick(on) { clearInterval(clicks?.timer); clicks?.off.forEach((f) => f()); clicks = null; if (!on) return; wake(); const t0 = clock(); let n = 1; clicks = { off: [], timer: setInterval(() => { while (n * 0.5 < clock() - t0 + 0.6) { const w = t0 + n * 0.5 - clock(); if (w > 0) clicks.off = [...clicks.off.slice(-8), beat(w, n % 4 === 0)]; n++; } }, 120) }; },
+});
+$("yours").onclick = $("yours2").onclick = () => { if (film || making) return; wake(); if (innerWidth <= 820) scrollTo({ top: 0 }); const old = guest ? null : songs(); was = { recipe: current, key: $("shelf").querySelector("[aria-current=true]")?.dataset.key ?? null }; halt(); release(); visit(false); make(true); writer.start(old); };
+$("done").onclick = () => { const r = writer.done(); make(false); open(r.recipe); kept.keep({ name: r.label, text: JSON.stringify(r.recipe), song: r.song }); history.replaceState(null, "", location.pathname + location.search); showMine("mine0"); $("yours").textContent = "Edit"; $("send").hidden = false; sing(); };
+$("send").onclick = () => $("share").onclick();
+
 let last = 0;
 function tick(now) {
   const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
@@ -64,28 +80,28 @@ function tick(now) {
   else if (made) {
     const dpr = Math.min(2, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight; if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     let m = { at: follow, blowing: new Set([...pressed.values()].map((p) => p.i)), phase: calm ? 0 : (stage.time * 0.9) % 1 };
-    if (show) { m = moment(show); if (m.over) { halt(); cheer = 2.4; } } cheer = Math.max(0, cheer - dt);
+    if (show) { m = moment(show); if (m.over) { halt(); cheer = guest ? 1e9 : 2.4; document.body.classList.toggle("ended", guest); } } cheer = Math.max(0, cheer - dt);
     stage.step(dt, m.blowing, cheer > 0); brush.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const wide = innerWidth > 820, left = wide ? 386 : 0, size = wide ? Math.min(28, Math.max(20, (W - left) / 38)) : 18, top = $("words").offsetTop + $("words").offsetHeight + (wide ? 18 : 12), foot = $("controls").offsetTop - 14, pad = wide ? 40 : 8, most = Math.min(W - left - pad * 2, made.straws.length * 128);
-    const mid = left + (W - left) / 2; stage.draw(brush, W, H, [mid - most / 2, top + size * 3.4, mid + most / 2, foot], { box: [left + 14, top, W - 14], size, at: m.at, phase: m.phase });
+    const wide = innerWidth > 820, left = wide && !guest && !making ? 386 : 0, size = wide ? Math.min(28, Math.max(20, (W - left) / 38)) : 18, top = $("words").offsetTop + $("words").offsetHeight + (wide ? 18 : 12), foot = $("controls").offsetTop - 14 + (making && !wide && H < 640 ? (made.straws.length > 5 ? 100 : 60) : 0), pad = wide ? 40 : 8, most = Math.min(W - left - pad * 2, made.straws.length * 128);
+    const mid = left + (W - left) / 2; stage.draw(brush, W, H, [mid - most / 2, gift ? $("gifted").offsetTop + $("gifted").offsetHeight + 16 : making && writer.tapping ? top : top + size * 3.4, mid + most / 2, foot], gift || cheer > 100 || (making && writer.tapping) ? null : { box: [left + 14, top, W - 14], size, at: m.at, phase: m.phase }, { plain: guest || making });
   }
   requestAnimationFrame(tick);
 }
 
 function refresh(keep = false) { // after the straws, the room or the way of blowing changed
-  halt(); release(); made = plan(current, own, keep && made ? made.shift : null); notes = made.lines.flat().filter((n) => n.midi !== null); follow = 0; stage.load(current, made); const r = judge(current, made); if (!r.works) trouble("Almost. Send your AI this:", r.problems); else if (!failed) trouble("", []);
+  halt(); release(); made = plan(current, own, keep && made ? made.shift : null); notes = made.lines.flat().filter((n) => n.midi !== null); follow = 0; { const pals = current.together ? partners(made) : null; made.lines.flat().forEach((n, i) => { n.pal = pals ? pals[i] : -1; }); } stage.load(current, made); const r = judge(current, made); if (!r.works) trouble("Almost. Send your AI this:", r.problems); else if (!failed) trouble("", []);
   document.body.style.setProperty("--back", current.background); document.body.style.setProperty("--on", on(current.background)); document.body.style.setProperty("--soft", mix(current.background, on(current.background), 0.16));
   const mm = made.straws.map((s) => s.cut / 10); $("facts").textContent = r.works ? `${made.straws.length} notes, cut from ${made.from.length} drinking straw${made.from.length === 1 ? "" : "s"}. Cut them ${mm.at(-1).toFixed(1)} to ${mm[0].toFixed(1)} cm long.${r.tips.length ? ` ${r.tips.join(" ")}` : ""}` : ""; $("print").disabled = $("tune").disabled = $("film").disabled = !r.works;
   const named = typeof current.straw === "string"; document.querySelectorAll("[name=straw]").forEach((q) => { q.checked = q.value === (named ? current.straw : "own"); }); $("flat").hidden = named; if (!named && document.activeElement !== $("across")) $("across").value = Math.round(((current.straw + 0.4) * Math.PI) / 2 * 2) / 2; if (document.activeElement !== $("room")) $("room").value = current.room;
   makeLink(); return r;
 }
-function open(input, { key = null, shared = false } = {}) {
+function open(input, { key = null, shared = false, own: agent = false } = {}) {
   let recipe;
   try { recipe = parseRecipe(input); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
     trouble(typeof input === "string" && !/\{\s*["\u201c\u201d]/.test(input) ? "That isn't a tune yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["strawsong couldn't read this. Ask your AI for a simpler tune."], { fixable: !shared }); return false;
   }
-  failed = null; current = { ...recipe, ...chosen }; for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); refresh(); cheer = 0;
+  failed = null; current = { ...recipe, ...chosen }; for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); played = false; document.body.classList.toggle("example", Object.hasOwn(EXAMPLES, key ?? "")); document.body.classList.remove("ended"); const fine = refresh().works; cheer = 0; gift = shared && fine && !agent; visit(gift); document.body.classList.toggle("gift", gift); $("gifted").hidden = !gift; $("gifted").lastChild.textContent = recipe.name; { const by = signed(recipe.line); $("gifted").firstChild.textContent = by ? `${by} wrote you a song` : "Someone wrote you a song"; } $("send").hidden = true; label();
   $("title").textContent = recipe.name; $("line").textContent = recipe.line; document.title = `${recipe.name}, a strawsong`; canvas.setAttribute("aria-label", `${made.straws.length} animals blowing drinking straws. The tune is ${recipe.name}. Press the keys 1 to ${Math.min(9, made.straws.length)} to play.`); return true;
 }
 
@@ -172,7 +188,7 @@ $("film").onclick = () => {
       const lift = chord ? Math.min(1, closing * 4) : 0;
       stage.draw(x, 1080, 1080, [50, chord ? 190 : 310, 1030, 1050 - 140 * lift], chord ? null : { box: [30, 190, 1050], size: 38, at: m.at, phase: m.phase }, { after() {
         caption(x, recipe.name, 92, 66, ink); caption(x, `Real pan pipes from ${made.from.length} drinking straws`, 148, 36, ink, 600);
-        if (chord) { x.fillStyle = "#1d0f33"; x.fillRect(0, 1080 - 130 * lift, 1080, 130); caption(x, "Ask any AI for yours, then play it: strawsong", 1080 - 130 * lift + 80, 42, "#ffe14d"); }
+        if (chord) { x.fillStyle = "#1d0f33"; x.fillRect(0, 1080 - 130 * lift, 1080, 130); caption(x, "Write yours, then play it on straws: strawsong", 1080 - 130 * lift + 80, 42, "#ffe14d"); }
       } });
       $("film").textContent = `Stop filming (${Math.ceil(Math.max(0, act.long + 2.6 - t))} s)`; if (closing > 2.5 && rec.state === "recording") rec.stop();
       brush.setTransform(1, 0, 0, 1, 0, 0); canvas.width = Math.round(canvas.clientWidth); canvas.height = Math.round(canvas.clientHeight); brush.fillStyle = recipe.background; brush.fillRect(0, 0, canvas.width, canvas.height); const wide = innerWidth > 820, left = wide ? 386 : 0, s = Math.min(canvas.width - left - 20, canvas.height - 40); brush.drawImage(c, left + (canvas.width - left - s) / 2, (canvas.height - s) / 2, s, s);
@@ -192,7 +208,7 @@ async function unpack(s) {
 // The link is made as soon as a tune opens, because Safari only allows copying right at the click.
 function makeLink() { const r = current; link = ""; if (online) pack(r).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#tune=${z}`; }, () => {}); }
 if (!online) $("share").textContent = "Copy to share";
-$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Send it to someone with straws.", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(current, null, 2), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
+$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Now send it.", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(current, null, 2), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new tune."], { fixable: false });
 async function fromLink() {
   if (!location.hash.startsWith("#tune=")) return false; const m = location.hash.match(/^#tune=([\w-]+)$/) ?? [];
@@ -210,7 +226,7 @@ function showMine(now = "") {
     b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
   });
 }
-$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { const mid = making; if (mid) { writer.leave(); make(false); } kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(mid); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }; $("shelf").append(b);
@@ -220,6 +236,7 @@ label();
 { const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), Object.assign(document.createElement("small"), { textContent: "Make your own" })); b.onclick = () => { $("wish").scrollIntoView({ block: "center" }); $("wish").focus({ preventScroll: true }); }; $("shelf").prepend(b); }
 showMine();
 const given = $("tune-recipe"); // set when an AI agent saved this page with a tune inside
-if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true }))) open(r, { key }); if (location.hash.startsWith("#tune=")) brokenLink(); }
+if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && open(given.textContent, { shared: true, own: true }))) open(r, { key }); if (location.hash.startsWith("#tune=")) brokenLink(); }
+addEventListener("click", () => $("toast").classList.remove("on"), true); // a message never covers what comes next
 requestAnimationFrame(tick);
 window.strawsong = { stage, get made() { return made; }, get show() { return show; }, get follow() { return follow; }, get own() { return own; } };

@@ -57,7 +57,7 @@ export class Stage {
     this.at = seats(this.plan, box);
     const clear = song ? song.box[1] + song.size * 3.6 : -1e4; // nothing floats over the words
     for (const p of this.puffs) { x.globalAlpha = Math.max(0, Math.min(1, (1.7 - p.t) * 1.4, (p.y - p.r * 1.8 - clear) / (24 * k))); x.fillStyle = mix(p.c, "#ffffff", 0.3); if (p.note) { x.font = `800 ${p.r * 4.4}px ${FONT}`; x.textAlign = "center"; x.fillText("♪", p.x, p.y); } else { x.beginPath(); x.arc(p.x, p.y, p.r * (1 + p.t * 0.6), 0, 7); x.fill(); } } x.globalAlpha = 1;
-    paint(x, drawBand(this.plan, this.at, this.moods, on(back)));
+    paint(x, drawBand(this.plan, this.at, this.moods, extra.plain ? false : on(back)));
     for (const i of this.spawn ?? []) { const s = this.at.list[i], c = this.plan.straws[i].color; if (!this.calm) for (let j = 0; j < 4; j++) this.puffs.push({ x: s.x + (j % 2 ? 1 : -1) * this.at.r * 0.5, y: s.y - this.at.r * 0.6, vx: (j % 2 ? 1 : -1) * (30 + j * 26) * k, vy: -(70 + ((i * 31 + j * 47) % 60)) * k, t: 0, c, r: (5 + ((i + j * 3) % 5) * 2) * k, note: j === (i % 4) }); } this.spawn = [];
     if (song) this.sing(x, song.box, song.size, song.at, song.phase);
     extra.after?.(x);

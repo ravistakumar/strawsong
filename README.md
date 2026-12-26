@@ -1,6 +1,6 @@
 # strawsong
 
-**Pick a tune with any AI, cut drinking straws to the printed lengths, and play it.**
+**Write somebody a silly song, and a band plays it on drinking straws. Or ask any AI for a tune. Send it, or cut real straws to the printed lengths and play it yourself.**
 
 **[Open strawsong](https://ravistakumar.github.io/strawsong/)** on your phone or computer. Nothing to install, no account.
 
@@ -12,7 +12,12 @@ A handful of drinking straws, cut to the right lengths, is a real instrument: pa
 
 A birthday song about a cake made of glue. A sad ballad about your dog and the TV remote. Grandpa's snoring, for seven straws.
 
-## Make one
+## Write a song for somebody
+
+Press **Write a song** and say who it is for. Pick a tune: birthday, thank you, good night, I miss you, sorry or look out. Change any line, and the tune makes room for your words. Choose who is in the band, or tap a tune of your own on the animals. Then press **Send it**. Your friend gets a band that is waiting to play. No AI needed, and you can cut the straws for it like for any other tune.
+
+## Ask an AI for a tune
+
 
 1. [Open strawsong](https://ravistakumar.github.io/strawsong/).
 2. Say what it should play and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.

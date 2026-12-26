@@ -14,38 +14,19 @@
 </head>
 <body>
 <canvas id="stage" role="application" tabindex="0" aria-label="A band blowing drinking straws. Press the number keys to play."></canvas>
-<div id="words"><p id="what"><b>strawsong</b> Real pan pipes from drinking straws</p><h2 id="title"></h2><p id="line"></p></div>
-<div id="controls"><button id="go"></button><button id="sound" aria-label="Turn the sound off"></button></div>
+<div id="words"><p id="what">Write somebody a silly song</p><h2 id="title"></h2><p id="line"></p></div>
+<div id="gifted" hidden><span>Someone wrote you a song</span><b></b></div>
+<div id="controls"><button id="go"></button><button id="yours">Write a song</button><button id="done">Done</button><button id="send" hidden>Send it</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<div id="bench" role="group" aria-label="Write a song" hidden></div>
 <nav id="shelf" aria-label="Example tunes"></nav>
 <aside id="panel">
   <header>
     <h1>strawsong</h1>
-    <p>Real pan pipes from drinking straws. Pick a tune with any AI, cut to the printed lengths, and play it.</p>
+    <p>Write somebody a silly song, and a band plays it on drinking straws. Send it, or cut real straws and play it yourself.</p>
+    <button id="yours2" class="main">Write a song</button>
   </header>
   <section>
-    <h2>1. What should it play?</h2>
-    <div class="switch" role="radiogroup" aria-label="Start new or change this tune">
-      <label><input type="radio" name="mode" value="new" checked><span>A new tune</span></label>
-      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
-    </div>
-    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
-    <p class="ask">Tap your AI. We copy your request and open the chat. Paste it there and send it.</p>
-    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
-    <button id="copy" class="plain">Use another AI: just copy it</button>
-    <p class="hint">Free, no account. This page keeps your words on this device. Your AI sees them when you paste them there.</p>
-  </section>
-  <section>
-    <h2>2. Bring back the answer</h2>
-    <button id="paste" data-paste>Paste the answer</button>
-    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
-    <div id="trouble" role="alert" hidden>
-      <h3></h3>
-      <button id="fix">Copy a fix request for my AI</button>
-      <ul></ul>
-    </div>
-  </section>
-  <section>
-    <h2>3. Make it for real</h2>
+    <h2>Play it on real straws</h2>
     <p class="label" id="which">Which straws do you have?</p>
     <div class="switch four" role="radiogroup" aria-labelledby="which">
       <label><input type="radio" name="straw" value="thin"><span>Thin</span></label>
@@ -60,6 +41,29 @@
     <button id="tune">Tune my straws</button>
     <div class="row"><button id="film">Save a video</button><button id="share">Copy the link</button></div>
     <p class="hint">Scissors are sharp and short bits of straw are easy to swallow. Keep both away from small children. Dizzy? Stop and breathe.</p>
+  </section>
+  <section>
+    <h2 class="or">Or ask any AI for a tune</h2>
+    <h3>1. What should it play?</h3>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this tune">
+      <label><input type="radio" name="mode" value="new" checked><span>A new tune</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <p class="ask">Tap your AI. We copy your request and open the chat. Paste it there and send it.</p>
+    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <button id="copy" class="plain">Use another AI: just copy it</button>
+    <p class="hint">Free, no account. This page keeps your words on this device. Your AI sees them when you paste them there.</p>
+  </section>
+  <section>
+    <h3>2. Bring back the answer</h3>
+    <button id="paste" data-paste>Paste the answer</button>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <button id="fix">Copy a fix request for my AI</button>
+      <ul></ul>
+    </div>
     <button id="forget" class="plain" hidden>Forget my tunes on this device</button>
   </section>
 </aside>

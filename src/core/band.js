@@ -13,7 +13,7 @@ const LOOK = {
   bear: { skin: "#b5713f", cheek: "#e09a63", muzzle: "#e8b98a" },
   pig: { skin: "#ff9dbb", cheek: "#ff7ba3" },
   dog: { skin: "#f3c581", cheek: "#ffdba6", muzzle: "#fff0d8" },
-  octopus: { skin: "#b273ff", cheek: "#d6acff" },
+  octopus: { skin: "#ff6a3d", cheek: "#ffb08f" },
   toast: { skin: "#ffd694", cheek: "#ffab7a" },
   cat: { skin: "#ff9f33", cheek: "#ffc37a", muzzle: "#fff0dc" },
   rabbit: { skin: "#f3ecff", cheek: "#ffb8d4", muzzle: "#ffffff" },
@@ -34,7 +34,7 @@ export function face(kind, x, y, r, s = {}) {
   if (kind === "rabbit") both((d) => { oval(d * 0.4, -1.32 + puff * 0.1, 0.23, 0.72, skin, d * (0.12 + flap)); oval(d * 0.4, -1.28 + puff * 0.1, 0.11, 0.5, L.cheek, d * (0.12 + flap)); });
   if (kind === "frog") both((d) => oval(d * 0.5, -0.72, 0.42, 0.42, skin));
   if (kind === "chick") for (const [a, t] of [[-0.18, -0.4], [0.02, 0], [0.22, 0.4]]) oval(a, -1.02, 0.09, 0.28, mix(skin, "#ff8a1f", 0.35), t);
-  if (kind === "octopus") for (const d of [-1, 1]) for (const [a, b] of [[0.7, 0.62], [0.98, 0.3]]) line([[d * 0.5, 0.35], [d * a, b], [d * (a + 0.2), b - 0.22 - flap]], 0.24, dark);
+  if (kind === "octopus") for (const d of [-1, 1]) for (const [a, b] of [[1.02, 0.62], [0.78, 1.02], [0.36, 1.2]]) { line([[d * a * 0.6, 0.4], [d * a, b], [d * (a + 0.24), b + 0.06], [d * (a + 0.34), b - 0.2 - flap]], 0.27, dark); line([[d * a * 0.6, 0.4], [d * a, b], [d * (a + 0.22), b + 0.04]], 0.2, skin); }
   // the head
   if (kind === "toast") { soft([[-0.78, 0.98], [-0.86, 0.1], [-1.14, -0.36], [-0.86, -0.92], [0, -1.02], [0.86, -0.92], [1.14, -0.36], [0.86, 0.1], [0.78, 0.98]], mix("#a85a22", "#ff3b30", red * 0.4)); soft([[-0.66, 0.84], [-0.72, 0.06], [-0.96, -0.36], [-0.72, -0.76], [0, -0.85], [0.72, -0.76], [0.96, -0.36], [0.72, 0.06], [0.66, 0.84]], skin); shape([[-0.3, -1.14 - puff * 0.12], [0.26, -1.2 - puff * 0.12], [0.36, -0.86 - puff * 0.06], [-0.22, -0.8 - puff * 0.06]], "#fff3a0"); shape([[-0.3, -1.14 - puff * 0.12], [0.26, -1.2 - puff * 0.12], [0.2, -1.3 - puff * 0.12], [-0.22, -1.25 - puff * 0.12]], "#fffbd8"); }
   else oval(0, 0, 1, kind === "octopus" ? 1.02 : 0.93, skin);
