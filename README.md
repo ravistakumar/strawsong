@@ -4,20 +4,22 @@
 
 **[Open strawsong](https://ravistakumar.github.io/strawsong/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into strawsong, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and seven cartoon animals play a song about a snoring grandpa on drinking straws. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+[![A band of frogs and pigs sings Sorry, Maya on drinking straws. Someone presses Write a song, says it is for Maya from Dad, picks the Sorry song, changes the last line to that was your cake, and picks frogs and pigs for the band. They press Send it, and a friend opens the link, presses Play my song and hears the whole song. Then someone asks an AI for a tune about a snoring grandpa, copies its answer and pastes it back, and the new tune plays. They press Print the cutting guide, and the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
 
-<sub>24 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/snore.json).</sub>
-
-A handful of drinking straws, cut to the right lengths, is a real instrument: pan pipes. Your AI picks the tune and writes the words. strawsong works out every length, puts a number on every straw, and prints a song sheet with the numbers under the words. You don't need to read music.
+<sub>59 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chats are mock-ups, and the AI's answer is [one of the examples](examples/snore.json).</sub>
 
 A birthday song about a cake made of glue. A sad ballad about your dog and the TV remote. Grandpa's snoring, for seven straws.
 
 ## Write a song for somebody
 
-Press **Write a song** and say who it is for. Pick a tune: birthday, thank you, good night, I miss you, sorry or look out. Change any line, and the tune makes room for your words. Choose who is in the band, or tap a tune of your own on the animals. Then press **Send it**. Your friend gets a band that is waiting to play. No AI needed, and you can cut the straws for it like for any other tune.
+1. [Open strawsong](https://ravistakumar.github.io/strawsong/) and press **Write a song**. Say who it is for and who it is from.
+2. Pick a tune: birthday, thank you, good night, I miss you, sorry or look out. Or press **Tap it** and tap a tune of your own on the animals.
+3. Change any line, and the tune makes room for your words. Choose who is in the band. Press **Done**.
+4. Press **Send it**. On a phone, pick who gets it. On a computer the link is copied, so paste it into a message. Your friend gets a band that is waiting to play.
+
+No AI needed, and you can cut the straws for it like for any other tune.
 
 ## Ask an AI for a tune
-
 
 1. [Open strawsong](https://ravistakumar.github.io/strawsong/).
 2. Say what it should play and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
@@ -30,6 +32,8 @@ The whole app is one file, so you can also keep it: open [`strawsong.html`](stra
 ![Eight cartoon animals blow into eight striped drinking straws and play a birthday song, with a number under every word](docs/demo.gif)
 
 ## How it works
+
+A handful of drinking straws, cut to the right lengths, is a real instrument: pan pipes. Your AI picks the tune and writes the words. strawsong works out every length, puts a number on every straw, and prints a song sheet with the numbers under the words. You don't need to read music.
 
 ```mermaid
 flowchart TD
