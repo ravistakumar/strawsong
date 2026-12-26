@@ -15,8 +15,8 @@ A birthday song about a cake made of glue. A sad ballad about your dog and the T
 ## Make one
 
 1. [Open strawsong](https://ravistakumar.github.io/strawsong/).
-2. Say what it should play and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back and press **Play the tune**. You can also play the straws yourself with your fingers, your mouse or the keys 1, 2, 3 and so on.
+2. Say what it should play and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
+3. Come back, press **Paste the answer** and press **Play the tune**. You can also play the straws yourself with your fingers, your mouse or the keys 1, 2, 3 and so on.
 4. Say which straws you have and press **Print the cutting guide**.
 5. Cut the straws and close the bottom ends with clay. Blow across the tops, like on a bottle.
 
