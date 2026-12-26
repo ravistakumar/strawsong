@@ -4,7 +4,9 @@
 
 **[Open strawsong](https://ravistakumar.github.io/strawsong/)** on your phone or computer. Nothing to install, no account.
 
-![Eight cartoon animals blow into eight striped drinking straws and play a birthday song, with a number under every word](docs/demo.gif)
+[![Someone types an idea into strawsong, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and seven cartoon animals play a song about a snoring grandpa on drinking straws. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+
+<sub>24 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/snore.json).</sub>
 
 A handful of drinking straws, cut to the right lengths, is a real instrument: pan pipes. Your AI picks the tune and writes the words. strawsong works out every length, puts a number on every straw, and prints a song sheet with the numbers under the words. You don't need to read music.
 
@@ -13,13 +15,25 @@ A birthday song about a cake made of glue. A sad ballad about your dog and the T
 ## Make one
 
 1. [Open strawsong](https://ravistakumar.github.io/strawsong/).
-2. Say what it should play and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+2. Say what it should play and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
 3. Paste the answer back and press **Play the tune**. You can also play the straws yourself with your fingers, your mouse or the keys 1, 2, 3 and so on.
-4. Say which straws you have, print, cut, and close the bottom ends with clay. Blow across the tops, like on a bottle.
+4. Say which straws you have and press **Print the cutting guide**.
+5. Cut the straws and close the bottom ends with clay. Blow across the tops, like on a bottle.
 
 The whole app is one file, so you can also keep it: open [`strawsong.html`](strawsong.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. strawsong itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![The page: on the left the three steps, on the right the band playing, with the length under each straw](docs/page.png)
+![Eight cartoon animals blow into eight striped drinking straws and play a birthday song, with a number under every word](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[strawsong<br/>works out the length of each straw]
+    C -->|good| D[Cut the straws, play it]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## You need
 
@@ -63,6 +77,9 @@ It writes the page and a preview picture, and exits with 0 when the tune can be 
 
 ## What a recipe looks like
 
+<details>
+<summary>See a complete example</summary>
+
 The AI only writes notes and words. This is a complete tune:
 
 ```json
@@ -79,6 +96,8 @@ The AI only writes notes and words. This is a complete tune:
 ```
 
 The full format is in the [guide the AI reads](skills/strawsong/SKILL.md), and there are six tunes to start from in [`examples`](examples). They are all free for everyone: old tunes with new words, or new ones. The guide asks your AI to keep it that way.
+
+</details>
 
 ## Good to know
 
